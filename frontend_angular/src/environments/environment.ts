@@ -28,4 +28,4 @@ export const environment = {
 // cd frontend_angular && rm -rf dist && cd ../../turnos-consejo-production && find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.htaccess' -exec rm -rf {} + && cd ../Sistema_Participaciones_Consejo/frontend_angular && ng build --configuration production && cp -r dist/sistemas-participaciones-front/browser/* ../../consejo_backend/turnos-consejo-production && cp -r dist/sistemas-participaciones-front/browser/* ../../turnos-consejo-production && cd ../frontend_angular && cd ..
 
 //  && cp -r dist/sistema-participaciones-front/browser/* ../turnos-consejo-production && cd ../turnos-consejo-production  && cd ../frontend_angular
-// && git status && git add . && git commit -m "mejora conteo horas y descarga excel" && git push origin main && cd ../frontend_angular
+// && git status && git add . && git commit -m "puertos" && git push origin main && cd ../frontend_angular
