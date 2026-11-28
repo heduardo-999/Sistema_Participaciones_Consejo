@@ -387,7 +387,7 @@ class AccesoLugarController extends Controller
 
     private function urlQr(string $token): string
     {
-        return $this->frontendBaseUrl() . '/qr/esp32/' . $token;
+        return $this->frontendBaseUrl() . '/consejo/qr/esp32/' . $token;
     }
 
     private function frontendBaseUrl(): string

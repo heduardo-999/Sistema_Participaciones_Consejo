@@ -1,117 +1,119 @@
-import { Routes } from '@angular/router';
-import { authGuard, visualizadorDashboardOnlyGuard } from './core/guards/auth.guard';
+import { Routes } from "@angular/router";
+import {
+  authGuard,
+  visualizadorDashboardOnlyGuard,
+} from "./core/guards/auth.guard";
 
-import { LayoutComponent } from './shared/components/layout/layout.component';
+import { LayoutComponent } from "./shared/components/layout/layout.component";
 
-import { LoginComponent } from './pages/login/login.component';
-import { DashboardComponent } from './pages/dashboard/dashboard.component';
-import { MiembrosComponent } from './pages/miembros/miembros.component';
-import { InvitadosComponent } from './pages/invitados/invitados.component';
-import { ReunionesComponent } from './pages/reuniones/reuniones.component';
-import { ParticipantesComponent } from './pages/participantes/participantes.component';
-import { IntervencionesComponent } from './pages/intervenciones/intervenciones.component';
-import { LugaresComponent } from './pages/lugares/lugares.component';
-import { HistorialComponent } from './pages/historial/historial.component';
-import { UsuariosComponent } from './pages/usuarios/usuarios.component';
-import { MenusRolesComponent } from './pages/menus-roles/menus-roles.component';
-import { RolesPermisosComponent } from './pages/roles-permisos/roles-permisos.component';
+import { LoginComponent } from "./pages/login/login.component";
+import { DashboardComponent } from "./pages/dashboard/dashboard.component";
+import { MiembrosComponent } from "./pages/miembros/miembros.component";
+import { InvitadosComponent } from "./pages/invitados/invitados.component";
+import { ReunionesComponent } from "./pages/reuniones/reuniones.component";
+import { ParticipantesComponent } from "./pages/participantes/participantes.component";
+import { IntervencionesComponent } from "./pages/intervenciones/intervenciones.component";
+import { LugaresComponent } from "./pages/lugares/lugares.component";
+import { HistorialComponent } from "./pages/historial/historial.component";
+import { UsuariosComponent } from "./pages/usuarios/usuarios.component";
+import { MenusRolesComponent } from "./pages/menus-roles/menus-roles.component";
+import { RolesPermisosComponent } from "./pages/roles-permisos/roles-permisos.component";
 
-import { QrEsp32Component } from './pages/qr-esp32/qr-esp32.component';
-import { AccesoLugarComponent } from './pages/acceso-lugar/acceso-lugar.component';
+import { QrEsp32Component } from "./pages/qr-esp32/qr-esp32.component";
+import { AccesoLugarComponent } from "./pages/acceso-lugar/acceso-lugar.component";
 
 export const routes: Routes = [
   {
-    path: 'login',
+    path: "login",
     component: LoginComponent,
   },
 
   {
-    path: 'qr/esp32/:token',
+    path: "consejo/qr/esp32/:token",
     component: QrEsp32Component,
   },
 
-
   {
-    path: 'acceso-lugar/:lugarId',
+    path: "acceso-lugar/:lugarId",
     component: AccesoLugarComponent,
   },
 
   {
-    path: 'acceso-rezagados',
+    path: "acceso-rezagados",
     component: AccesoLugarComponent,
   },
 
   {
-    path: '',
+    path: "",
     component: LayoutComponent,
     canActivate: [authGuard],
     canActivateChild: [visualizadorDashboardOnlyGuard],
     children: [
       {
-        path: '',
-        redirectTo: 'dashboard',
-        pathMatch: 'full',
+        path: "",
+        redirectTo: "dashboard",
+        pathMatch: "full",
       },
       {
-        path: 'dashboard',
+        path: "dashboard",
         component: DashboardComponent,
-        title: 'Dashboard',
+        title: "Dashboard",
       },
       {
-        path: 'miembros',
+        path: "miembros",
         component: MiembrosComponent,
-        title: 'Miembros',
+        title: "Miembros",
       },
       {
-        path: 'invitados',
+        path: "invitados",
         component: InvitadosComponent,
-        title: 'Invitados',
+        title: "Invitados",
       },
       {
-        path: 'reuniones',
+        path: "reuniones",
         component: ReunionesComponent,
-        title: 'Reuniones',
+        title: "Reuniones",
       },
       {
-        path: 'participantes',
+        path: "participantes",
         component: ParticipantesComponent,
-        title: 'Participantes',
+        title: "Participantes",
       },
       {
-        path: 'intervenciones',
+        path: "intervenciones",
         component: IntervencionesComponent,
-        title: 'Intervenciones',
+        title: "Intervenciones",
       },
       {
-        path: 'lugares',
+        path: "lugares",
         component: LugaresComponent,
-        title: 'Mapa de lugares',
+        title: "Mapa de lugares",
       },
       {
-        path: 'historial',
+        path: "historial",
         component: HistorialComponent,
-        title: 'Historial',
+        title: "Historial",
       },
       {
-        path: 'usuarios',
+        path: "usuarios",
         component: UsuariosComponent,
-        title: 'Usuarios',
+        title: "Usuarios",
       },
       {
-        path: 'menus-roles',
+        path: "menus-roles",
         component: MenusRolesComponent,
-        title: 'Menús por Rol',
+        title: "Menús por Rol",
       },
       {
-        path: 'roles-permisos',
+        path: "roles-permisos",
         component: RolesPermisosComponent,
-        title: 'Roles y Permisos',
+        title: "Roles y Permisos",
       },
     ],
   },
 
   {
-    path: '**',
-    redirectTo: 'dashboard',
+    path: "**",
+    redirectTo: "dashboard",
   },
 ];

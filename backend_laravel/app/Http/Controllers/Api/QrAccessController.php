@@ -493,7 +493,7 @@ class QrAccessController extends Controller
             $baseUrl = $this->frontendUrlAutomatica();
         }
 
-        return $baseUrl . '/qr/esp32/' . $token;
+        return $baseUrl . '/consejo/qr/esp32/' . $token;
     }
 
     private function frontendUrlAutomatica(): string
