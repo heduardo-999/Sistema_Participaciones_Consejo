@@ -1,57 +1,70 @@
-<section class="min-h-screen overflow-x-hidden bg-slate-100 text-slate-900 transition-colors dark:bg-slate-950 dark:text-white">
+<section
+  class="min-h-screen overflow-x-hidden bg-slate-100 text-slate-900 transition-colors dark:bg-slate-950 dark:text-white"
+>
   <div
     class="mx-auto w-full max-w-[1600px] space-y-3 px-3 py-3 sm:px-4 lg:px-5"
     [class.lg:p-4]="modoPresentacion()"
   >
     @if (!esVisualizador()) {
-      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div
+        class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
+      >
         <div class="min-w-0">
+          <!--
           <p class="text-[11px] font-black uppercase tracking-widest text-rose-600 dark:text-rose-500 sm:text-xs">
             Reunión en vivo
           </p>
-
+          -->
+          <!--
           <h2 class="mt-1 text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl lg:text-4xl">
             Panel del moderador
           </h2>
-
-          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300 sm:text-base">
+          -->
+          <!--
+          <p
+            class="mt-1 text-sm text-slate-600 dark:text-slate-300 sm:text-base"
+          >
             Control visual de intervenciones durante la sesión.
           </p>
-
-          @if (reunionIniciada() && !votacionActiva()) {
-            <button
-              type="button"
-              (click)="abrirModalVotacion()"
-              class="mt-3 inline-flex rounded-xl bg-indigo-700 px-4 py-2 text-xs font-black text-white shadow transition hover:bg-indigo-800"
-            >
-              <i class="fa-solid fa-square-poll-vertical mr-2"></i>
-              Crear votación
-            </button>
-          }
+          -->
         </div>
 
         <button
           type="button"
           (click)="pantallaCompleta()"
-          class="w-full rounded-xl bg-rose-600 px-5 py-3 text-sm font-black text-white shadow-lg shadow-rose-950/30 transition hover:bg-rose-700 sm:w-auto"
+          class="w-full rounded-lg bg-rose-600 px-3 py-1 text-sm font-black text-white shadow-lg shadow-rose-950/30 transition hover:bg-rose-700 sm:w-auto"
         >
           <i class="fa-solid fa-expand mr-2"></i>
-          {{ modoPresentacion() ? 'Salir de pantalla completa' : 'Pantalla completa' }}
+          {{
+            modoPresentacion()
+              ? "Salir de pantalla completa"
+              : "Pantalla completa"
+          }}
         </button>
       </div>
     } @else {
-      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-        <p class="text-[11px] font-black uppercase tracking-widest text-rose-600 dark:text-rose-400">
+      <div
+        class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-slate-900"
+      >
+        <p
+          class="text-[11px] font-black uppercase tracking-widest text-rose-600 dark:text-rose-400"
+        >
           Vista de seguimiento
         </p>
 
-        <div class="mt-2 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div
+          class="mt-2 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
+        >
           <div class="min-w-0">
-            <h2 class="break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">
+            <h2
+              class="break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl"
+            >
               {{ tituloPrincipal() }}
             </h2>
 
-            <p class="mt-1 text-sm font-bold text-slate-500 dark:text-slate-400">
+            <p
+              class="mt-1 text-sm font-bold text-slate-500 dark:text-slate-400"
+            >
               <i class="fa-solid fa-calendar mr-2 text-rose-500"></i>
               {{ fechaActual() }}
             </p>
@@ -63,26 +76,49 @@
             class="w-full rounded-xl bg-slate-900 px-5 py-3 text-sm font-black text-white shadow transition hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 sm:w-auto"
           >
             <i class="fa-solid fa-expand mr-2"></i>
-            {{ modoPresentacion() ? 'Salir de pantalla completa' : 'Pantalla completa' }}
+            {{
+              modoPresentacion()
+                ? "Salir de pantalla completa"
+                : "Pantalla completa"
+            }}
           </button>
         </div>
       </div>
     }
 
     @if (mostrarBloqueVotacionDashboard() && !esVisualizador()) {
-      <div class="rounded-2xl border border-indigo-200 bg-white p-4 shadow-xl dark:border-indigo-900/40 dark:bg-slate-900/80">
-        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div
+        class="rounded-2xl border border-indigo-200 bg-white p-4 shadow-xl dark:border-indigo-900/40 dark:bg-slate-900/80"
+      >
+        <div
+          class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
+        >
           <div class="min-w-0">
-            <p class="text-[10px] font-black uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300">
+            <p
+              class="text-[10px] font-black uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300"
+            >
               Votación de la reunión
             </p>
 
-            <h2 class="mt-1 break-words text-2xl font-black text-slate-900 dark:text-white">
-              {{ votacion()?.nombre || (votacionActiva() ? 'Votación en curso' : 'Resultado de votación') }}
+            <h2
+              class="mt-1 break-words text-2xl font-black text-slate-900 dark:text-white"
+            >
+              {{
+                votacion()?.nombre ||
+                  (votacionActiva()
+                    ? "Votación en curso"
+                    : "Resultado de votación")
+              }}
             </h2>
 
-            <p class="mt-1 text-sm font-bold text-slate-500 dark:text-slate-400">
-              {{ votacion()?.incluir_invitados ? 'Pueden votar miembros e invitados.' : 'Solo votan miembros del consejo.' }}
+            <p
+              class="mt-1 text-sm font-bold text-slate-500 dark:text-slate-400"
+            >
+              {{
+                votacion()?.incluir_invitados
+                  ? "Pueden votar miembros e invitados."
+                  : "Solo votan miembros del consejo."
+              }}
             </p>
           </div>
 
@@ -90,35 +126,72 @@
             class="inline-flex w-fit rounded-full px-4 py-2 text-xs font-black uppercase"
             [class.bg-green-100]="votacionActiva()"
             [class.text-green-700]="votacionActiva()"
-            [class.bg-indigo-100]="!votacionActiva() && votacion()?.status !== 'guardada'"
-            [class.text-indigo-700]="!votacionActiva() && votacion()?.status !== 'guardada'"
+            [class.bg-indigo-100]="
+              !votacionActiva() && votacion()?.status !== 'guardada'
+            "
+            [class.text-indigo-700]="
+              !votacionActiva() && votacion()?.status !== 'guardada'
+            "
             [class.bg-slate-100]="votacion()?.status === 'guardada'"
             [class.text-slate-700]="votacion()?.status === 'guardada'"
           >
-            {{ votacionActiva() ? 'Activa' : (votacion()?.status === 'guardada' ? 'Guardada' : 'Finalizada') }}
+            {{
+              votacionActiva()
+                ? "Activa"
+                : votacion()?.status === "guardada"
+                  ? "Guardada"
+                  : "Finalizada"
+            }}
           </span>
         </div>
 
         @if (votacionActiva()) {
-          <div class="mt-4 rounded-2xl border border-dashed border-indigo-300 bg-indigo-50 p-4 text-center dark:border-indigo-800 dark:bg-indigo-950/20">
+          <div
+            class="mt-4 rounded-2xl border border-dashed border-indigo-300 bg-indigo-50 p-4 text-center dark:border-indigo-800 dark:bg-indigo-950/20"
+          >
             <p class="text-sm font-black text-indigo-700 dark:text-indigo-300">
-              Esperando votos desde ESP32 virtual. Termina la votación desde el control para mostrar la gráfica final.
+              Esperando votos desde ESP32 virtual. Termina la votación desde el
+              control para mostrar la gráfica final.
             </p>
 
             <div class="mt-3 grid gap-3 sm:grid-cols-3">
-              <div class="rounded-xl bg-white p-3 text-center dark:bg-slate-950">
-                <p class="text-xs font-black uppercase text-green-700 dark:text-green-300">Sí</p>
-                <p class="mt-1 text-2xl font-black text-green-600">{{ resultadosVotacion()?.si || 0 }}</p>
+              <div
+                class="rounded-xl bg-white p-3 text-center dark:bg-slate-950"
+              >
+                <p
+                  class="text-xs font-black uppercase text-green-700 dark:text-green-300"
+                >
+                  Sí
+                </p>
+                <p class="mt-1 text-2xl font-black text-green-600">
+                  {{ resultadosVotacion()?.si || 0 }}
+                </p>
               </div>
 
-              <div class="rounded-xl bg-white p-3 text-center dark:bg-slate-950">
-                <p class="text-xs font-black uppercase text-red-700 dark:text-red-300">No</p>
-                <p class="mt-1 text-2xl font-black text-red-600">{{ resultadosVotacion()?.no || 0 }}</p>
+              <div
+                class="rounded-xl bg-white p-3 text-center dark:bg-slate-950"
+              >
+                <p
+                  class="text-xs font-black uppercase text-red-700 dark:text-red-300"
+                >
+                  No
+                </p>
+                <p class="mt-1 text-2xl font-black text-red-600">
+                  {{ resultadosVotacion()?.no || 0 }}
+                </p>
               </div>
 
-              <div class="rounded-xl bg-white p-3 text-center dark:bg-slate-950">
-                <p class="text-xs font-black uppercase text-amber-700 dark:text-amber-300">Abstención</p>
-                <p class="mt-1 text-2xl font-black text-amber-600">{{ resultadosVotacion()?.abstencion || 0 }}</p>
+              <div
+                class="rounded-xl bg-white p-3 text-center dark:bg-slate-950"
+              >
+                <p
+                  class="text-xs font-black uppercase text-amber-700 dark:text-amber-300"
+                >
+                  Abstención
+                </p>
+                <p class="mt-1 text-2xl font-black text-amber-600">
+                  {{ resultadosVotacion()?.abstencion || 0 }}
+                </p>
               </div>
             </div>
           </div>
@@ -126,12 +199,21 @@
 
         @if (!votacionActiva()) {
           <div class="mt-5 grid gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
-            <div class="mx-auto grid h-52 w-52 place-items-center rounded-full shadow-inner" [ngStyle]="graficaVotacionStyle()">
-              <div class="grid h-28 w-28 place-items-center rounded-full bg-white text-center shadow dark:bg-slate-950">
-                <span class="text-3xl font-black text-slate-900 dark:text-white">
+            <div
+              class="mx-auto grid h-52 w-52 place-items-center rounded-full shadow-inner"
+              [ngStyle]="graficaVotacionStyle()"
+            >
+              <div
+                class="grid h-28 w-28 place-items-center rounded-full bg-white text-center shadow dark:bg-slate-950"
+              >
+                <span
+                  class="text-3xl font-black text-slate-900 dark:text-white"
+                >
                   {{ resultadosVotacion()?.total || 0 }}
                 </span>
-                <span class="-mt-4 text-[10px] font-black uppercase text-slate-500">
+                <span
+                  class="-mt-4 text-[10px] font-black uppercase text-slate-500"
+                >
                   votos
                 </span>
               </div>
@@ -139,27 +221,63 @@
 
             <div class="space-y-4">
               <div class="grid gap-3 sm:grid-cols-3">
-                <div class="rounded-2xl bg-green-50 p-4 text-center dark:bg-green-950/20">
-                  <p class="text-xs font-black uppercase text-green-700 dark:text-green-300">Sí</p>
-                  <p class="mt-1 text-3xl font-black text-green-600">{{ resultadosVotacion()?.si || 0 }}</p>
-                  <p class="text-xs font-bold text-green-700 dark:text-green-300">{{ porcentajeVotacionSi() }}%</p>
+                <div
+                  class="rounded-2xl bg-green-50 p-4 text-center dark:bg-green-950/20"
+                >
+                  <p
+                    class="text-xs font-black uppercase text-green-700 dark:text-green-300"
+                  >
+                    Sí
+                  </p>
+                  <p class="mt-1 text-3xl font-black text-green-600">
+                    {{ resultadosVotacion()?.si || 0 }}
+                  </p>
+                  <p
+                    class="text-xs font-bold text-green-700 dark:text-green-300"
+                  >
+                    {{ porcentajeVotacionSi() }}%
+                  </p>
                 </div>
 
-                <div class="rounded-2xl bg-red-50 p-4 text-center dark:bg-red-950/20">
-                  <p class="text-xs font-black uppercase text-red-700 dark:text-red-300">No</p>
-                  <p class="mt-1 text-3xl font-black text-red-600">{{ resultadosVotacion()?.no || 0 }}</p>
-                  <p class="text-xs font-bold text-red-700 dark:text-red-300">{{ porcentajeVotacionNo() }}%</p>
+                <div
+                  class="rounded-2xl bg-red-50 p-4 text-center dark:bg-red-950/20"
+                >
+                  <p
+                    class="text-xs font-black uppercase text-red-700 dark:text-red-300"
+                  >
+                    No
+                  </p>
+                  <p class="mt-1 text-3xl font-black text-red-600">
+                    {{ resultadosVotacion()?.no || 0 }}
+                  </p>
+                  <p class="text-xs font-bold text-red-700 dark:text-red-300">
+                    {{ porcentajeVotacionNo() }}%
+                  </p>
                 </div>
 
-                <div class="rounded-2xl bg-amber-50 p-4 text-center dark:bg-amber-950/20">
-                  <p class="text-xs font-black uppercase text-amber-700 dark:text-amber-300">Abstención</p>
-                  <p class="mt-1 text-3xl font-black text-amber-600">{{ resultadosVotacion()?.abstencion || 0 }}</p>
-                  <p class="text-xs font-bold text-amber-700 dark:text-amber-300">{{ porcentajeVotacionAbstencion() }}%</p>
+                <div
+                  class="rounded-2xl bg-amber-50 p-4 text-center dark:bg-amber-950/20"
+                >
+                  <p
+                    class="text-xs font-black uppercase text-amber-700 dark:text-amber-300"
+                  >
+                    Abstención
+                  </p>
+                  <p class="mt-1 text-3xl font-black text-amber-600">
+                    {{ resultadosVotacion()?.abstencion || 0 }}
+                  </p>
+                  <p
+                    class="text-xs font-bold text-amber-700 dark:text-amber-300"
+                  >
+                    {{ porcentajeVotacionAbstencion() }}%
+                  </p>
                 </div>
               </div>
 
-              @if (!esVisualizador() && votacion()?.status !== 'guardada') {
-                <div class="grid gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950 sm:grid-cols-[minmax(0,1fr)_auto]">
+              @if (!esVisualizador() && votacion()?.status !== "guardada") {
+                <div
+                  class="grid gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950 sm:grid-cols-[minmax(0,1fr)_auto]"
+                >
                   <input
                     type="text"
                     class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
@@ -175,13 +293,17 @@
                     [disabled]="guardandoVotacion()"
                   >
                     <i class="fa-solid fa-floppy-disk mr-2"></i>
-                    {{ guardandoVotacion() ? 'Guardando...' : 'Guardar resultado' }}
+                    {{
+                      guardandoVotacion() ? "Guardando..." : "Guardar resultado"
+                    }}
                   </button>
                 </div>
               }
 
-              @if (votacion()?.status === 'guardada') {
-                <div class="rounded-2xl bg-green-50 p-4 text-sm font-black text-green-700 dark:bg-green-950/20 dark:text-green-300">
+              @if (votacion()?.status === "guardada") {
+                <div
+                  class="rounded-2xl bg-green-50 p-4 text-sm font-black text-green-700 dark:bg-green-950/20 dark:text-green-300"
+                >
                   <i class="fa-solid fa-circle-check mr-2"></i>
                   Resultado guardado correctamente.
                 </div>
@@ -196,93 +318,126 @@
       <div class="grid gap-3 xl:grid-cols-[minmax(0,1fr)_360px]">
         <main class="min-w-0 space-y-3">
           @if (!reunionIniciada()) {
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xl dark:border-slate-800 dark:bg-slate-900">
-              <p class="text-xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
+            <div
+              class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xl dark:border-slate-800 dark:bg-slate-900"
+            >
+              <p
+                class="text-xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400"
+              >
                 Reunión en espera
               </p>
 
-              <h2 class="mt-3 text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">
+              <h2
+                class="mt-3 text-2xl font-black text-slate-900 dark:text-white sm:text-3xl"
+              >
                 Esperando que el moderador inicie la reunión.
               </h2>
 
-              <p class="mx-auto mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
-                Cuando la reunión esté activa se mostrarán duración, tema, intervención actual, cola e historial.
+              <p
+                class="mx-auto mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-300 sm:text-base"
+              >
+                Cuando la reunión esté activa se mostrarán duración, tema,
+                intervención actual, cola e historial.
               </p>
             </div>
           }
 
           @if (reunionIniciada()) {
             <div class="grid gap-3 lg:grid-cols-[340px_minmax(0,1fr)]">
-              <div class="rounded-2xl border border-orange-300 bg-orange-50 p-4 text-center shadow-xl dark:border-orange-800 dark:bg-orange-950/20">
-                <p class="text-[10px] font-black uppercase tracking-[0.25em] text-orange-600 dark:text-orange-400">
-                  Duración de la reunión
-                </p>
-
-                <h2 class="mt-2 text-4xl font-black text-orange-600 dark:text-orange-400 sm:text-5xl">
-                  {{ tiempoReunion() }}
-                </h2>
-              </div>
-
-              <div class="rounded-2xl border border-purple-300 bg-purple-50 p-4 shadow-xl dark:border-purple-800 dark:bg-purple-950/20">
-                <p class="text-[10px] font-black uppercase tracking-[0.25em] text-purple-700 dark:text-purple-300">
+              <div
+                class="rounded-2xl border border-purple-300 bg-purple-50 p-4 shadow-xl dark:border-purple-800 dark:bg-purple-950/20"
+              >
+                <p
+                  class="text-[10px] font-black uppercase tracking-[0.25em] text-purple-700 dark:text-purple-300"
+                >
                   Tema de la reunión
                 </p>
 
                 @if (temaActual()) {
-                  <h2 class="mt-2 break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">
+                  <h2
+                    class="mt-2 break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl"
+                  >
                     {{ temaActual()?.titulo }}
                   </h2>
 
                   @if (temaActual()?.descripcion) {
-                    <p class="mt-2 break-words text-sm font-semibold text-slate-600 dark:text-slate-300">
+                    <p
+                      class="mt-2 break-words text-sm font-semibold text-slate-600 dark:text-slate-300"
+                    >
                       {{ temaActual()?.descripcion }}
                     </p>
                   }
                 } @else {
-                  <h2 class="mt-2 text-xl font-black text-slate-900 dark:text-white sm:text-2xl">
+                  <h2
+                    class="mt-2 text-xl font-black text-slate-900 dark:text-white sm:text-2xl"
+                  >
                     No hay tema en curso.
                   </h2>
                 }
               </div>
             </div>
 
-            <div class="rounded-2xl border border-orange-200 bg-white p-4 shadow-xl dark:border-orange-900/40 dark:bg-slate-900/80">
-              <div class="grid items-center gap-4 lg:grid-cols-[minmax(260px,0.65fr)_minmax(0,1fr)]">
-                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center dark:border-slate-800 dark:bg-slate-950">
-                  <p class="text-[10px] font-black uppercase tracking-[0.22em] text-rose-600 dark:text-rose-400">
+            <div
+              class="rounded-2xl border border-orange-200 bg-white p-4 shadow-xl dark:border-orange-900/40 dark:bg-slate-900/80"
+            >
+              <div
+                class="grid items-center gap-4 lg:grid-cols-[minmax(260px,0.65fr)_minmax(0,1fr)]"
+              >
+                <div
+                  class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center dark:border-slate-800 dark:bg-slate-950"
+                >
+                  <p
+                    class="text-[10px] font-black uppercase tracking-[0.22em] text-rose-600 dark:text-rose-400"
+                  >
                     Intervención actual
                   </p>
 
                   @if (intervencionActual()) {
-                    <h3 class="mt-3 break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">
+                    <h3
+                      class="mt-3 break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl"
+                    >
                       {{ nombreParticipante(intervencionActual()) }}
                     </h3>
 
-                    <p class="mt-2 text-sm font-bold text-slate-500 dark:text-slate-300">
+                    <p
+                      class="mt-2 text-sm font-bold text-slate-500 dark:text-slate-300"
+                    >
                       {{ tipoParticipante(intervencionActual()) }}
                     </p>
                   } @else if (preparando() && participantePreparando()) {
-                    <h3 class="mt-3 break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">
+                    <h3
+                      class="mt-3 break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl"
+                    >
                       {{ nombreParticipante(participantePreparando()) }}
                     </h3>
 
-                    <p class="mt-2 text-sm font-bold text-yellow-600 dark:text-yellow-300">
+                    <p
+                      class="mt-2 text-sm font-bold text-yellow-600 dark:text-yellow-300"
+                    >
                       Preparándose para intervenir
                     </p>
 
-                    <div class="mx-auto mt-4 grid h-24 w-24 place-items-center rounded-full border-8 border-yellow-400 bg-white text-4xl font-black tabular-nums text-yellow-600 shadow-sm dark:bg-slate-900 dark:text-yellow-300">
+                    <div
+                      class="mx-auto mt-4 grid h-24 w-24 place-items-center rounded-full border-8 border-yellow-400 bg-white text-4xl font-black tabular-nums text-yellow-600 shadow-sm dark:bg-slate-900 dark:text-yellow-300"
+                    >
                       {{ segundosPreparacion() }}
                     </div>
 
-                    <p class="mt-2 text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <p
+                      class="mt-2 text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                    >
                       segundos para comenzar
                     </p>
                   } @else {
-                    <h3 class="mt-3 text-xl font-black text-slate-900 dark:text-white sm:text-2xl">
+                    <h3
+                      class="mt-3 text-xl font-black text-slate-900 dark:text-white sm:text-2xl"
+                    >
                       Sin intervención activa
                     </h3>
 
-                    <p class="mt-2 text-sm font-bold text-slate-500 dark:text-slate-300">
+                    <p
+                      class="mt-2 text-sm font-bold text-slate-500 dark:text-slate-300"
+                    >
                       Esperando intervención del moderador.
                     </p>
                   }
@@ -290,18 +445,32 @@
 
                 <div class="text-center">
                   @if (estadoCronometroTexto()) {
-                    <span class="mb-2 inline-flex rounded-full px-4 py-1 text-xs font-black uppercase tracking-wider"
+                    <span
+                      class="mb-2 inline-flex rounded-full px-4 py-1 text-xs font-black uppercase tracking-wider"
                       [class.bg-blue-100]="estadoTiempo() === 'azul'"
                       [class.text-blue-700]="estadoTiempo() === 'azul'"
-                      [class.bg-red-100]="estadoTiempo() === 'rojo' && segundos() < 0"
-                      [class.text-red-700]="estadoTiempo() === 'rojo' && segundos() < 0"
-                      [class.bg-yellow-100]="estadoTiempo() === 'amarillo' || (estadoTiempo() === 'rojo' && segundos() >= 0)"
-                      [class.text-yellow-700]="estadoTiempo() === 'amarillo' || (estadoTiempo() === 'rojo' && segundos() >= 0)">
+                      [class.bg-red-100]="
+                        estadoTiempo() === 'rojo' && segundos() < 0
+                      "
+                      [class.text-red-700]="
+                        estadoTiempo() === 'rojo' && segundos() < 0
+                      "
+                      [class.bg-yellow-100]="
+                        estadoTiempo() === 'amarillo' ||
+                        (estadoTiempo() === 'rojo' && segundos() >= 0)
+                      "
+                      [class.text-yellow-700]="
+                        estadoTiempo() === 'amarillo' ||
+                        (estadoTiempo() === 'rojo' && segundos() >= 0)
+                      "
+                    >
                       {{ estadoCronometroTexto() }}
                     </span>
                   }
 
-                  <p class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
+                  <p
+                    class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400"
+                  >
                     Tiempo de intervención
                   </p>
 
@@ -311,117 +480,201 @@
                     [class.text-yellow-500]="estadoTiempo() === 'amarillo'"
                     [class.text-red-500]="estadoTiempo() === 'rojo'"
                     [class.text-blue-500]="estadoTiempo() === 'azul'"
-                    [class.animate-pulse]="segundos() <= 60 && segundos() >= 0 && estadoTiempo() !== 'azul'"
+                    [class.animate-pulse]="
+                      segundos() <= 60 &&
+                      segundos() >= 0 &&
+                      estadoTiempo() !== 'azul'
+                    "
                   >
                     {{ tiempo() }}
                   </div>
 
-                  <p class="mt-1 text-xl font-black text-slate-800 dark:text-slate-100 sm:text-2xl">
+                  <p
+                    class="mt-1 text-xl font-black text-slate-800 dark:text-slate-100 sm:text-2xl"
+                  >
                     Tiempo asignado: {{ tiempoAsignadoTexto() }}
                   </p>
                 </div>
               </div>
             </div>
 
-          @if (mostrarBloqueVotacionDashboard()) {
-            <div class="rounded-2xl border border-indigo-200 bg-white p-4 shadow-xl dark:border-indigo-900/40 dark:bg-slate-900/80">
-              <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                <div class="min-w-0">
-                  <p class="text-[10px] font-black uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300">
-                    Votación
-                  </p>
-
-                  <h2 class="mt-1 break-words text-2xl font-black text-slate-900 dark:text-white">
-                    {{ votacion()?.nombre || (votacionActiva() ? 'Votación en curso' : 'Resultado de votación') }}
-                  </h2>
-
-                  <p class="mt-1 text-sm font-bold text-slate-500 dark:text-slate-400">
-                    {{ votacion()?.incluir_invitados ? 'Pueden votar miembros e invitados.' : 'Solo votan miembros del consejo.' }}
-                  </p>
-                </div>
-
-                <span
-                  class="inline-flex w-fit rounded-full px-4 py-2 text-xs font-black uppercase"
-                  [class.bg-green-100]="votacionActiva()"
-                  [class.text-green-700]="votacionActiva()"
-                  [class.bg-slate-100]="!votacionActiva()"
-                  [class.text-slate-700]="!votacionActiva()"
+            @if (mostrarBloqueVotacionDashboard()) {
+              <div
+                class="rounded-2xl border border-indigo-200 bg-white p-4 shadow-xl dark:border-indigo-900/40 dark:bg-slate-900/80"
+              >
+                <div
+                  class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
                 >
-                  {{ votacionActiva() ? 'Activa' : 'Finalizada' }}
-                </span>
-              </div>
-
-              @if (votacionActiva()) {
-                <div class="mt-4 rounded-2xl border border-dashed border-indigo-300 bg-indigo-50 p-4 text-center dark:border-indigo-800 dark:bg-indigo-950/20">
-                  <p class="text-sm font-black text-indigo-700 dark:text-indigo-300">
-                    Esperando votos desde ESP32 virtual...
-                  </p>
-                </div>
-              }
-
-              @if (votacionFinalizada()) {
-                <div class="mt-5 grid gap-4 lg:grid-cols-[180px_minmax(0,1fr)]">
-                  <div class="mx-auto grid h-44 w-44 place-items-center rounded-full shadow-inner" [ngStyle]="graficaVotacionStyle()">
-                    <div class="grid h-24 w-24 place-items-center rounded-full bg-white text-center shadow dark:bg-slate-950">
-                      <span class="text-2xl font-black text-slate-900 dark:text-white">
-                        {{ resultadosVotacion()?.total || 0 }}
-                      </span>
-                      <span class="-mt-3 text-[10px] font-black uppercase text-slate-500">
-                        votos
-                      </span>
-                    </div>
-                  </div>
-
-                  <div class="grid gap-3 sm:grid-cols-3">
-                    <div class="rounded-2xl bg-green-50 p-4 text-center dark:bg-green-950/20">
-                      <p class="text-xs font-black uppercase text-green-700 dark:text-green-300">Sí</p>
-                      <p class="mt-1 text-3xl font-black text-green-600">{{ resultadosVotacion()?.si || 0 }}</p>
-                      <p class="text-xs font-bold text-green-700 dark:text-green-300">{{ porcentajeVotacionSi() }}%</p>
-                    </div>
-
-                    <div class="rounded-2xl bg-red-50 p-4 text-center dark:bg-red-950/20">
-                      <p class="text-xs font-black uppercase text-red-700 dark:text-red-300">No</p>
-                      <p class="mt-1 text-3xl font-black text-red-600">{{ resultadosVotacion()?.no || 0 }}</p>
-                      <p class="text-xs font-bold text-red-700 dark:text-red-300">{{ porcentajeVotacionNo() }}%</p>
-                    </div>
-
-                    <div class="rounded-2xl bg-amber-50 p-4 text-center dark:bg-amber-950/20">
-                      <p class="text-xs font-black uppercase text-amber-700 dark:text-amber-300">Abstención</p>
-                      <p class="mt-1 text-3xl font-black text-amber-600">{{ resultadosVotacion()?.abstencion || 0 }}</p>
-                      <p class="text-xs font-bold text-amber-700 dark:text-amber-300">{{ porcentajeVotacionAbstencion() }}%</p>
-                    </div>
-                  </div>
-                </div>
-
-                @if (!esVisualizador() && votacion()?.status !== 'guardada') {
-                  <div class="mt-5 grid gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950 sm:grid-cols-[minmax(0,1fr)_auto]">
-                    <input
-                      type="text"
-                      class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-                      placeholder="Nombre de la votación"
-                      [ngModel]="nombreVotacionGuardar()"
-                      (ngModelChange)="nombreVotacionGuardar.set($event)"
-                    />
-
-                    <button
-                      type="button"
-                      class="rounded-xl bg-indigo-700 px-5 py-3 text-sm font-black text-white transition hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-40"
-                      (click)="guardarResultadoVotacion()"
-                      [disabled]="guardandoVotacion()"
+                  <div class="min-w-0">
+                    <p
+                      class="text-[10px] font-black uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300"
                     >
-                      <i class="fa-solid fa-floppy-disk mr-2"></i>
-                      {{ guardandoVotacion() ? 'Guardando...' : 'Guardar resultado' }}
-                    </button>
+                      Votación
+                    </p>
+
+                    <h2
+                      class="mt-1 break-words text-2xl font-black text-slate-900 dark:text-white"
+                    >
+                      {{
+                        votacion()?.nombre ||
+                          (votacionActiva()
+                            ? "Votación en curso"
+                            : "Resultado de votación")
+                      }}
+                    </h2>
+
+                    <p
+                      class="mt-1 text-sm font-bold text-slate-500 dark:text-slate-400"
+                    >
+                      {{
+                        votacion()?.incluir_invitados
+                          ? "Pueden votar miembros e invitados."
+                          : "Solo votan miembros del consejo."
+                      }}
+                    </p>
+                  </div>
+
+                  <span
+                    class="inline-flex w-fit rounded-full px-4 py-2 text-xs font-black uppercase"
+                    [class.bg-green-100]="votacionActiva()"
+                    [class.text-green-700]="votacionActiva()"
+                    [class.bg-slate-100]="!votacionActiva()"
+                    [class.text-slate-700]="!votacionActiva()"
+                  >
+                    {{ votacionActiva() ? "Activa" : "Finalizada" }}
+                  </span>
+                </div>
+
+                @if (votacionActiva()) {
+                  <div
+                    class="mt-4 rounded-2xl border border-dashed border-indigo-300 bg-indigo-50 p-4 text-center dark:border-indigo-800 dark:bg-indigo-950/20"
+                  >
+                    <p
+                      class="text-sm font-black text-indigo-700 dark:text-indigo-300"
+                    >
+                      Esperando votos desde ESP32 virtual...
+                    </p>
                   </div>
                 }
-              }
-            </div>
-          }
+
+                @if (votacionFinalizada()) {
+                  <div
+                    class="mt-5 grid gap-4 lg:grid-cols-[180px_minmax(0,1fr)]"
+                  >
+                    <div
+                      class="mx-auto grid h-44 w-44 place-items-center rounded-full shadow-inner"
+                      [ngStyle]="graficaVotacionStyle()"
+                    >
+                      <div
+                        class="grid h-24 w-24 place-items-center rounded-full bg-white text-center shadow dark:bg-slate-950"
+                      >
+                        <span
+                          class="text-2xl font-black text-slate-900 dark:text-white"
+                        >
+                          {{ resultadosVotacion()?.total || 0 }}
+                        </span>
+                        <span
+                          class="-mt-3 text-[10px] font-black uppercase text-slate-500"
+                        >
+                          votos
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="grid gap-3 sm:grid-cols-3">
+                      <div
+                        class="rounded-2xl bg-green-50 p-4 text-center dark:bg-green-950/20"
+                      >
+                        <p
+                          class="text-xs font-black uppercase text-green-700 dark:text-green-300"
+                        >
+                          Sí
+                        </p>
+                        <p class="mt-1 text-3xl font-black text-green-600">
+                          {{ resultadosVotacion()?.si || 0 }}
+                        </p>
+                        <p
+                          class="text-xs font-bold text-green-700 dark:text-green-300"
+                        >
+                          {{ porcentajeVotacionSi() }}%
+                        </p>
+                      </div>
+
+                      <div
+                        class="rounded-2xl bg-red-50 p-4 text-center dark:bg-red-950/20"
+                      >
+                        <p
+                          class="text-xs font-black uppercase text-red-700 dark:text-red-300"
+                        >
+                          No
+                        </p>
+                        <p class="mt-1 text-3xl font-black text-red-600">
+                          {{ resultadosVotacion()?.no || 0 }}
+                        </p>
+                        <p
+                          class="text-xs font-bold text-red-700 dark:text-red-300"
+                        >
+                          {{ porcentajeVotacionNo() }}%
+                        </p>
+                      </div>
+
+                      <div
+                        class="rounded-2xl bg-amber-50 p-4 text-center dark:bg-amber-950/20"
+                      >
+                        <p
+                          class="text-xs font-black uppercase text-amber-700 dark:text-amber-300"
+                        >
+                          Abstención
+                        </p>
+                        <p class="mt-1 text-3xl font-black text-amber-600">
+                          {{ resultadosVotacion()?.abstencion || 0 }}
+                        </p>
+                        <p
+                          class="text-xs font-bold text-amber-700 dark:text-amber-300"
+                        >
+                          {{ porcentajeVotacionAbstencion() }}%
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  @if (!esVisualizador() && votacion()?.status !== "guardada") {
+                    <div
+                      class="mt-5 grid gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950 sm:grid-cols-[minmax(0,1fr)_auto]"
+                    >
+                      <input
+                        type="text"
+                        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                        placeholder="Nombre de la votación"
+                        [ngModel]="nombreVotacionGuardar()"
+                        (ngModelChange)="nombreVotacionGuardar.set($event)"
+                      />
+
+                      <button
+                        type="button"
+                        class="rounded-xl bg-indigo-700 px-5 py-3 text-sm font-black text-white transition hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-40"
+                        (click)="guardarResultadoVotacion()"
+                        [disabled]="guardandoVotacion()"
+                      >
+                        <i class="fa-solid fa-floppy-disk mr-2"></i>
+                        {{
+                          guardandoVotacion()
+                            ? "Guardando..."
+                            : "Guardar resultado"
+                        }}
+                      </button>
+                    </div>
+                  }
+                }
+              </div>
+            }
           }
         </main>
 
         <aside class="min-w-0 space-y-3">
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-slate-900/80">
+          <div
+            class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-slate-900/80"
+          >
             <div class="flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <h3 class="text-lg font-black text-slate-900 dark:text-white">
@@ -433,7 +686,9 @@
                 </p>
               </div>
 
-              <span class="inline-flex w-fit rounded-full bg-rose-600 px-4 py-2 text-sm font-black text-white">
+              <span
+                class="inline-flex w-fit rounded-full bg-rose-600 px-4 py-2 text-sm font-black text-white"
+              >
                 {{ cola().length }}
               </span>
             </div>
@@ -442,145 +697,246 @@
               @for (item of cola(); track item.id; let i = $index) {
                 <div
                   class="rounded-2xl border p-3 transition dark:border-slate-800 dark:bg-slate-950"
-                  [class.border-yellow-400]="i === 0 && !intervencionesPausadas()"
+                  [class.border-yellow-400]="
+                    i === 0 && !intervencionesPausadas()
+                  "
                   [class.bg-yellow-50]="i === 0 && !intervencionesPausadas()"
                   [class.border-orange-300]="intervencionesPausadas()"
                   [class.bg-orange-50]="intervencionesPausadas()"
-                  [class.border-slate-200]="i !== 0 && !intervencionesPausadas()"
+                  [class.border-slate-200]="
+                    i !== 0 && !intervencionesPausadas()
+                  "
                   [class.bg-slate-50]="i !== 0 && !intervencionesPausadas()"
                 >
-                  <p class="break-words text-base font-black text-slate-900 dark:text-white">
+                  <p
+                    class="break-words text-base font-black text-slate-900 dark:text-white"
+                  >
                     {{ nombreParticipante(item) }}
                   </p>
 
-                  <p class="mt-1 break-words text-xs text-slate-600 dark:text-slate-300">
-                    {{ tipoParticipante(item) }} • RFID: {{ rfidParticipante(item) }}
+                  <p
+                    class="mt-1 break-words text-xs text-slate-600 dark:text-slate-300"
+                  >
+                    {{ tipoParticipante(item) }} • RFID:
+                    {{ rfidParticipante(item) }}
                   </p>
 
-        
-          @if (mostrarBloqueVotacionDashboard()) {
-            <div class="rounded-2xl border border-indigo-200 bg-white p-4 shadow-xl dark:border-indigo-900/40 dark:bg-slate-900/80">
-              <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                <div class="min-w-0">
-                  <p class="text-[10px] font-black uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300">
-                    Votación
-                  </p>
-
-                  <h2 class="mt-1 break-words text-2xl font-black text-slate-900 dark:text-white">
-                    {{ votacion()?.nombre || (votacionActiva() ? 'Votación en curso' : 'Resultado de votación') }}
-                  </h2>
-
-                  <p class="mt-1 text-sm font-bold text-slate-500 dark:text-slate-400">
-                    {{ votacion()?.incluir_invitados ? 'Pueden votar miembros e invitados.' : 'Solo votan miembros del consejo.' }}
-                  </p>
-                </div>
-
-                <span
-                  class="inline-flex w-fit rounded-full px-4 py-2 text-xs font-black uppercase"
-                  [class.bg-green-100]="votacionActiva()"
-                  [class.text-green-700]="votacionActiva()"
-                  [class.bg-slate-100]="!votacionActiva()"
-                  [class.text-slate-700]="!votacionActiva()"
-                >
-                  {{ votacionActiva() ? 'Activa' : 'Finalizada' }}
-                </span>
-              </div>
-
-              @if (votacionActiva()) {
-                <div class="mt-4 rounded-2xl border border-dashed border-indigo-300 bg-indigo-50 p-4 text-center dark:border-indigo-800 dark:bg-indigo-950/20">
-                  <p class="text-sm font-black text-indigo-700 dark:text-indigo-300">
-                    Esperando votos desde ESP32 virtual...
-                  </p>
-                </div>
-              }
-
-              @if (votacionFinalizada()) {
-                <div class="mt-5 grid gap-4 lg:grid-cols-[180px_minmax(0,1fr)]">
-                  <div class="mx-auto grid h-44 w-44 place-items-center rounded-full shadow-inner" [ngStyle]="graficaVotacionStyle()">
-                    <div class="grid h-24 w-24 place-items-center rounded-full bg-white text-center shadow dark:bg-slate-950">
-                      <span class="text-2xl font-black text-slate-900 dark:text-white">
-                        {{ resultadosVotacion()?.total || 0 }}
-                      </span>
-                      <span class="-mt-3 text-[10px] font-black uppercase text-slate-500">
-                        votos
-                      </span>
-                    </div>
-                  </div>
-
-                  <div class="grid gap-3 sm:grid-cols-3">
-                    <div class="rounded-2xl bg-green-50 p-4 text-center dark:bg-green-950/20">
-                      <p class="text-xs font-black uppercase text-green-700 dark:text-green-300">Sí</p>
-                      <p class="mt-1 text-3xl font-black text-green-600">{{ resultadosVotacion()?.si || 0 }}</p>
-                      <p class="text-xs font-bold text-green-700 dark:text-green-300">{{ porcentajeVotacionSi() }}%</p>
-                    </div>
-
-                    <div class="rounded-2xl bg-red-50 p-4 text-center dark:bg-red-950/20">
-                      <p class="text-xs font-black uppercase text-red-700 dark:text-red-300">No</p>
-                      <p class="mt-1 text-3xl font-black text-red-600">{{ resultadosVotacion()?.no || 0 }}</p>
-                      <p class="text-xs font-bold text-red-700 dark:text-red-300">{{ porcentajeVotacionNo() }}%</p>
-                    </div>
-
-                    <div class="rounded-2xl bg-amber-50 p-4 text-center dark:bg-amber-950/20">
-                      <p class="text-xs font-black uppercase text-amber-700 dark:text-amber-300">Abstención</p>
-                      <p class="mt-1 text-3xl font-black text-amber-600">{{ resultadosVotacion()?.abstencion || 0 }}</p>
-                      <p class="text-xs font-bold text-amber-700 dark:text-amber-300">{{ porcentajeVotacionAbstencion() }}%</p>
-                    </div>
-                  </div>
-                </div>
-
-                @if (!esVisualizador() && votacion()?.status !== 'guardada') {
-                  <div class="mt-5 grid gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950 sm:grid-cols-[minmax(0,1fr)_auto]">
-                    <input
-                      type="text"
-                      class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-                      placeholder="Nombre de la votación"
-                      [ngModel]="nombreVotacionGuardar()"
-                      (ngModelChange)="nombreVotacionGuardar.set($event)"
-                    />
-
-                    <button
-                      type="button"
-                      class="rounded-xl bg-indigo-700 px-5 py-3 text-sm font-black text-white transition hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-40"
-                      (click)="guardarResultadoVotacion()"
-                      [disabled]="guardandoVotacion()"
+                  @if (mostrarBloqueVotacionDashboard()) {
+                    <div
+                      class="rounded-2xl border border-indigo-200 bg-white p-4 shadow-xl dark:border-indigo-900/40 dark:bg-slate-900/80"
                     >
-                      <i class="fa-solid fa-floppy-disk mr-2"></i>
-                      {{ guardandoVotacion() ? 'Guardando...' : 'Guardar resultado' }}
-                    </button>
-                  </div>
-                }
-              }
-            </div>
-          }
-          @if (intervencionesPausadas()) {
-                    <span class="mt-2 inline-flex rounded-full bg-orange-500 px-3 py-1 text-[10px] font-black text-white">
+                      <div
+                        class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
+                      >
+                        <div class="min-w-0">
+                          <p
+                            class="text-[10px] font-black uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300"
+                          >
+                            Votación
+                          </p>
+
+                          <h2
+                            class="mt-1 break-words text-2xl font-black text-slate-900 dark:text-white"
+                          >
+                            {{
+                              votacion()?.nombre ||
+                                (votacionActiva()
+                                  ? "Votación en curso"
+                                  : "Resultado de votación")
+                            }}
+                          </h2>
+
+                          <p
+                            class="mt-1 text-sm font-bold text-slate-500 dark:text-slate-400"
+                          >
+                            {{
+                              votacion()?.incluir_invitados
+                                ? "Pueden votar miembros e invitados."
+                                : "Solo votan miembros del consejo."
+                            }}
+                          </p>
+                        </div>
+
+                        <span
+                          class="inline-flex w-fit rounded-full px-4 py-2 text-xs font-black uppercase"
+                          [class.bg-green-100]="votacionActiva()"
+                          [class.text-green-700]="votacionActiva()"
+                          [class.bg-slate-100]="!votacionActiva()"
+                          [class.text-slate-700]="!votacionActiva()"
+                        >
+                          {{ votacionActiva() ? "Activa" : "Finalizada" }}
+                        </span>
+                      </div>
+
+                      @if (votacionActiva()) {
+                        <div
+                          class="mt-4 rounded-2xl border border-dashed border-indigo-300 bg-indigo-50 p-4 text-center dark:border-indigo-800 dark:bg-indigo-950/20"
+                        >
+                          <p
+                            class="text-sm font-black text-indigo-700 dark:text-indigo-300"
+                          >
+                            Esperando votos desde ESP32 virtual...
+                          </p>
+                        </div>
+                      }
+
+                      @if (votacionFinalizada()) {
+                        <div
+                          class="mt-5 grid gap-4 lg:grid-cols-[180px_minmax(0,1fr)]"
+                        >
+                          <div
+                            class="mx-auto grid h-44 w-44 place-items-center rounded-full shadow-inner"
+                            [ngStyle]="graficaVotacionStyle()"
+                          >
+                            <div
+                              class="grid h-24 w-24 place-items-center rounded-full bg-white text-center shadow dark:bg-slate-950"
+                            >
+                              <span
+                                class="text-2xl font-black text-slate-900 dark:text-white"
+                              >
+                                {{ resultadosVotacion()?.total || 0 }}
+                              </span>
+                              <span
+                                class="-mt-3 text-[10px] font-black uppercase text-slate-500"
+                              >
+                                votos
+                              </span>
+                            </div>
+                          </div>
+
+                          <div class="grid gap-3 sm:grid-cols-3">
+                            <div
+                              class="rounded-2xl bg-green-50 p-4 text-center dark:bg-green-950/20"
+                            >
+                              <p
+                                class="text-xs font-black uppercase text-green-700 dark:text-green-300"
+                              >
+                                Sí
+                              </p>
+                              <p
+                                class="mt-1 text-3xl font-black text-green-600"
+                              >
+                                {{ resultadosVotacion()?.si || 0 }}
+                              </p>
+                              <p
+                                class="text-xs font-bold text-green-700 dark:text-green-300"
+                              >
+                                {{ porcentajeVotacionSi() }}%
+                              </p>
+                            </div>
+
+                            <div
+                              class="rounded-2xl bg-red-50 p-4 text-center dark:bg-red-950/20"
+                            >
+                              <p
+                                class="text-xs font-black uppercase text-red-700 dark:text-red-300"
+                              >
+                                No
+                              </p>
+                              <p class="mt-1 text-3xl font-black text-red-600">
+                                {{ resultadosVotacion()?.no || 0 }}
+                              </p>
+                              <p
+                                class="text-xs font-bold text-red-700 dark:text-red-300"
+                              >
+                                {{ porcentajeVotacionNo() }}%
+                              </p>
+                            </div>
+
+                            <div
+                              class="rounded-2xl bg-amber-50 p-4 text-center dark:bg-amber-950/20"
+                            >
+                              <p
+                                class="text-xs font-black uppercase text-amber-700 dark:text-amber-300"
+                              >
+                                Abstención
+                              </p>
+                              <p
+                                class="mt-1 text-3xl font-black text-amber-600"
+                              >
+                                {{ resultadosVotacion()?.abstencion || 0 }}
+                              </p>
+                              <p
+                                class="text-xs font-bold text-amber-700 dark:text-amber-300"
+                              >
+                                {{ porcentajeVotacionAbstencion() }}%
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+
+                        @if (
+                          !esVisualizador() && votacion()?.status !== "guardada"
+                        ) {
+                          <div
+                            class="mt-5 grid gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950 sm:grid-cols-[minmax(0,1fr)_auto]"
+                          >
+                            <input
+                              type="text"
+                              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                              placeholder="Nombre de la votación"
+                              [ngModel]="nombreVotacionGuardar()"
+                              (ngModelChange)="
+                                nombreVotacionGuardar.set($event)
+                              "
+                            />
+
+                            <button
+                              type="button"
+                              class="rounded-xl bg-indigo-700 px-5 py-3 text-sm font-black text-white transition hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-40"
+                              (click)="guardarResultadoVotacion()"
+                              [disabled]="guardandoVotacion()"
+                            >
+                              <i class="fa-solid fa-floppy-disk mr-2"></i>
+                              {{
+                                guardandoVotacion()
+                                  ? "Guardando..."
+                                  : "Guardar resultado"
+                              }}
+                            </button>
+                          </div>
+                        }
+                      }
+                    </div>
+                  }
+                  @if (intervencionesPausadas()) {
+                    <span
+                      class="mt-2 inline-flex rounded-full bg-orange-500 px-3 py-1 text-[10px] font-black text-white"
+                    >
                       PAUSADO
                     </span>
                   } @else if (i === 0) {
-                    <span class="mt-2 inline-flex rounded-full bg-yellow-400 px-3 py-1 text-[10px] font-black text-slate-900">
+                    <span
+                      class="mt-2 inline-flex rounded-full bg-yellow-400 px-3 py-1 text-[10px] font-black text-slate-900"
+                    >
                       PRÓXIMO
                     </span>
                   } @else {
-                    <span class="mt-2 inline-flex rounded-full bg-slate-200 px-3 py-1 text-[10px] font-black text-slate-700 dark:bg-slate-700 dark:text-white">
+                    <span
+                      class="mt-2 inline-flex rounded-full bg-slate-200 px-3 py-1 text-[10px] font-black text-slate-700 dark:bg-slate-700 dark:text-white"
+                    >
                       PENDIENTE
                     </span>
                   }
                 </div>
               } @empty {
-                <div class="rounded-2xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                <div
+                  class="rounded-2xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400"
+                >
                   No hay participantes en cola.
                 </div>
               }
             </div>
           </div>
 
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-slate-900/80">
+          <div
+            class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-slate-900/80"
+          >
             <div class="flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <h3 class="text-lg font-black text-slate-900 dark:text-white">
                   Historial de intervenciones
                 </h3>
-
               </div>
 
               <button
@@ -593,21 +949,34 @@
                   [class.fa-eye]="!mostrarHistorialIntervenciones()"
                   [class.fa-eye-slash]="mostrarHistorialIntervenciones()"
                 ></i>
-                {{ mostrarHistorialIntervenciones() ? 'Ocultar' : 'Ver' }}
+                {{ mostrarHistorialIntervenciones() ? "Ocultar" : "Ver" }}
               </button>
             </div>
 
             @if (historialVisible()) {
               <div class="mt-4 max-h-[320px] space-y-3 overflow-y-auto pr-1">
                 @for (item of historial(); track item.id) {
-                  <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950">
-                    <p class="truncate text-xs font-black text-slate-900 dark:text-white" [title]="item.operacion + ' · ' + nombreHistorialIntervencion(item)">
+                  <div
+                    class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950"
+                  >
+                    <p
+                      class="truncate text-xs font-black text-slate-900 dark:text-white"
+                      [title]="
+                        item.operacion +
+                        ' · ' +
+                        nombreHistorialIntervencion(item)
+                      "
+                    >
                       <i class="fa-solid fa-check mr-2 text-green-500"></i>
-                      {{ item.operacion }} · {{ nombreHistorialIntervencion(item) }} · {{ formatearFechaHora(item.created_at) }}
+                      {{ item.operacion }} ·
+                      {{ nombreHistorialIntervencion(item) }} ·
+                      {{ formatearFechaHora(item.created_at) }}
                     </p>
                   </div>
                 } @empty {
-                  <div class="rounded-2xl bg-slate-50 p-5 text-center text-xs text-slate-500 dark:bg-slate-950 dark:text-slate-400">
+                  <div
+                    class="rounded-2xl bg-slate-50 p-5 text-center text-xs text-slate-500 dark:bg-slate-950 dark:text-slate-400"
+                  >
                     Aún no hay acciones de intervención.
                   </div>
                 }
@@ -618,100 +987,181 @@
       </div>
     }
 
-    <div class="grid gap-3 xl:grid-cols-[minmax(0,1fr)_320px]" [class.hidden]="esVisualizador()">
+    <div
+      class="rounded-xl font-bold border border-rose-200 bg-white p-2 text-center shadow-xl dark:border-rose-500/40 dark:bg-slate-900"
+    >
+      <i class="fa-solid fa-clock mr-2 text-blue-500"></i> {{ horaActual() }} -
+      {{ fechaActual() }}
+    </div>
+
+    <div
+      class="grid gap-3 xl:grid-cols-[minmax(0,1fr)_320px]"
+      [class.hidden]="esVisualizador()"
+    >
       <main class="min-w-0 space-y-3">
         @if (!esVisualizador()) {
-          <div class="rounded-2xl border border-rose-200 bg-white p-4 text-center shadow-xl dark:border-rose-500/40 dark:bg-slate-900 sm:p-5">
-            <p class="text-[10px] font-black uppercase tracking-[0.25em] text-rose-600 dark:text-rose-400 sm:text-xs">
+          <div
+            class="rounded-2xl border border-rose-200 bg-white p-4 text-center shadow-xl dark:border-rose-500/40 dark:bg-slate-900 sm:p-5"
+          >
+            <p
+              class="text-[10px] font-black uppercase tracking-[0.25em] text-rose-600 dark:text-rose-400 sm:text-xs"
+            >
               Horario previsto
-          </p>
-
-          <h1 class="mt-2 break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl lg:text-4xl">
-            {{ tituloPrincipal() }}
-          </h1>
-
-          <div class="mt-4 grid gap-3 md:grid-cols-3">
-            <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
-              <p class="text-[10px] font-black uppercase text-slate-500">
-                Inicio previsto
-              </p>
-
-              <p class="mt-1 text-xl font-black sm:text-2xl">
-                {{ formatearHora(reunion()?.hora_inicio) }}
-              </p>
-            </div>
-
-            <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
-              <p class="text-[10px] font-black uppercase text-slate-500">
-                Fin previsto
-              </p>
-
-              <p class="mt-1 text-xl font-black sm:text-2xl">
-                {{ formatearHora(reunion()?.hora_fin) }}
-              </p>
-            </div>
-
-            <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
-              <p class="text-[10px] font-black uppercase text-slate-500">
-                Estado
-              </p>
-
-              <p class="mt-1 break-words text-lg font-black uppercase sm:text-xl">
-                {{ estadoPrincipal() }}
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-3 grid gap-3 md:grid-cols-2">
-            <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
-              <p class="text-[10px] font-black uppercase text-slate-500">
-                Hora actual
-              </p>
-
-              <p class="mt-1 text-xl font-black sm:text-2xl">
-                <i class="fa-solid fa-clock mr-2 text-rose-500"></i>
-                {{ horaActual() }}
-              </p>
-            </div>
-
-            <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
-              <p class="text-[10px] font-black uppercase text-slate-500">
-                Fecha actual
-              </p>
-
-              <p class="mt-1 break-words text-base font-black sm:text-lg">
-                <i class="fa-solid fa-calendar mr-2 text-rose-500"></i>
-                {{ fechaActual() }}
-              </p>
-            </div>
-          </div>
-          </div>
-        }
-
-        @if (!reunionIniciada()) {
-          <div class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xl dark:border-slate-800 dark:bg-slate-900">
-            <p class="text-xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
-              {{ reunion()?.id ? 'Reunión programada' : 'Esperando reunión' }}
             </p>
 
-            <h2 class="mt-3 text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">
-              {{ esVisualizador() ? 'Esperando que el moderador inicie la reunión.' : 'Pulsa “Iniciar reunión” desde el control flotante.' }}
-            </h2>
+            <h1
+              class="mt-2 break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl lg:text-4xl"
+            >
+              {{ tituloPrincipal() }}
+            </h1>
 
-            <p class="mx-auto mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
-              Cuando la reunión esté activa se mostrarán duración, tema, intervención actual, cola e historial.
-            </p>
+            <div class="mt-4 grid gap-3 md:grid-cols-3">
+              <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
+                <p class="text-[10px] font-black uppercase text-slate-500">
+                  Horario
+                </p>
+                <p class="mt-1 text-xl font-black sm:text-xl">
+                  {{ formatearHora(reunion()?.hora_inicio) }} -
+                  {{ formatearHora(reunion()?.hora_fin) }}
+                </p>
+              </div>
+              <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
+                <p class="text-[10px] font-black uppercase text-slate-500">
+                  Estado
+                </p>
+                <p
+                  class="mt-1 break-words text-lg font-black uppercase sm:text-xl"
+                >
+                  {{ estadoPrincipal() }}
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
+                @if (reunionIniciada() && !votacionActiva()) {
+                  <button
+                    type="button"
+                    (click)="abrirModalVotacion()"
+                    class="mt-3 inline-flex rounded-xl bg-indigo-700 px-4 py-2 text-xs font-black text-white shadow transition hover:bg-indigo-800"
+                  >
+                    <i class="fa-solid fa-square-poll-vertical mr-2"></i>
+                    Crear votación
+                  </button>
+                } @else {
+                  Votaciones
+                }
+              </div>
+            </div>
+
+            <!-- <div class="mt-3 grid gap-3 md:grid-cols-2">
+              <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
+                <p class="text-[10px] font-black uppercase text-slate-500">
+                  Hora actual
+                </p>
+
+                <p class="mt-1 text-xl font-black sm:text-2xl">
+                  <i class="fa-solid fa-clock mr-2 text-rose-500"></i>
+                  {{ horaActual() }}
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
+                <p class="text-[10px] font-black uppercase text-slate-500">
+                  Fecha actual
+                </p>
+
+                <p class="mt-1 break-words text-base font-black sm:text-lg">
+                  <i class="fa-solid fa-calendar mr-2 text-rose-500"></i>
+                  {{ fechaActual() }}
+                </p>
+              </div>
+            </div> -->
+
+            <div class="mt-3 grid gap-3 md:grid-cols-2">
+              <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
+                <p class="text-[10px] font-black uppercase text-slate-500">
+                  Fecha actual
+                </p>
+
+                <p class="mt-1 text-xl font-black sm:text-2xl">
+                  <i class="fa-solid fa-clock mr-2 text-rose-500"></i>
+                  {{ horaActual() }}
+                </p>
+                <p class="mt-1 break-words font-black text-sm">
+                  {{ fechaActual() }}
+                </p>
+              </div>
+              <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
+                @if (!reunionIniciada()) {
+                  <div
+                    class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xl dark:border-slate-800 dark:bg-slate-900"
+                  >
+                    <p
+                      class="text-xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400"
+                    >
+                      {{
+                        reunion()?.id
+                          ? "Reunión programada"
+                          : "Esperando reunión"
+                      }}
+                    </p>
+
+                    <!-- <h2
+                      class="mt-3 text-2xl font-black text-slate-900 dark:text-white sm:text-xl"
+                    >
+                      {{
+                        esVisualizador()
+                          ? "Esperando que el moderador inicie la reunión."
+                          : "Pulsa “Iniciar reunión” desde el control flotante."
+                      }}
+                    </h2> -->
+
+                    <p
+                      class="mx-auto mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-300 sm:text-base"
+                    >
+                      Cuando la reunión esté activa se mostrarán duración, tema,
+                      intervención actual, cola e historial.
+                    </p>
+                  </div>
+                }
+                @if (reunionIniciada()) {
+                  <div
+                    class="rounded-2xl border border-orange-300 bg-orange-50 p-4 text-center shadow-xl dark:border-orange-800 dark:bg-orange-950/20"
+                  >
+                    <p
+                      class="text-[10px] font-black uppercase tracking-[0.25em] text-orange-600 dark:text-orange-400"
+                    >
+                      Duración de la reunión
+                    </p>
+
+                    <h2
+                      class="mt-2 text-4xl font-black text-orange-600 dark:text-orange-400 sm:text-5xl"
+                    >
+                      {{ tiempoReunion() }}
+                    </h2>
+                  </div>
+                }
+              </div>
+            </div>
+            <!-- <div class="mt-3 grid gap-3 md:grid-cols-2">
+              <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800"></div>
+            </div> -->
           </div>
         }
 
         @if (reunionIniciada()) {
           <div class="grid gap-3 lg:grid-cols-[360px_minmax(0,1fr)]">
-            <div class="rounded-2xl border border-orange-300 bg-orange-50 p-4 text-center shadow-xl dark:border-orange-800 dark:bg-orange-950/20">
-              <p class="text-[10px] font-black uppercase tracking-[0.25em] text-orange-600 dark:text-orange-400">
+            <div
+              class="rounded-2xl border border-orange-300 bg-orange-50 p-4 text-center shadow-xl dark:border-orange-800 dark:bg-orange-950/20"
+            >
+              <p
+                class="text-[10px] font-black uppercase tracking-[0.25em] text-orange-600 dark:text-orange-400"
+              >
                 Duración de la reunión
               </p>
 
-              <h2 class="mt-2 text-4xl font-black text-orange-600 dark:text-orange-400 sm:text-5xl">
+              <h2
+                class="mt-2 text-4xl font-black text-orange-600 dark:text-orange-400 sm:text-5xl"
+              >
                 {{ tiempoReunion() }}
               </h2>
 
@@ -721,18 +1171,28 @@
             </div>
 
             @if (temaActual()) {
-              <div class="rounded-2xl border border-purple-300 bg-purple-50 p-4 shadow-xl dark:border-purple-800 dark:bg-purple-950/20">
-                <div class="flex h-full flex-col justify-center text-center lg:text-left">
-                  <p class="text-[10px] font-black uppercase tracking-[0.25em] text-purple-700 dark:text-purple-300">
+              <div
+                class="rounded-2xl border border-purple-300 bg-purple-50 p-4 shadow-xl dark:border-purple-800 dark:bg-purple-950/20"
+              >
+                <div
+                  class="flex h-full flex-col justify-center text-center lg:text-left"
+                >
+                  <p
+                    class="text-[10px] font-black uppercase tracking-[0.25em] text-purple-700 dark:text-purple-300"
+                  >
                     Tema actual
                   </p>
 
-                  <h2 class="mt-2 break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">
+                  <h2
+                    class="mt-2 break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl"
+                  >
                     {{ temaActual()?.titulo }}
                   </h2>
 
                   @if (temaActual()?.descripcion) {
-                    <p class="mt-2 break-words text-sm font-semibold text-slate-600 dark:text-slate-300">
+                    <p
+                      class="mt-2 break-words text-sm font-semibold text-slate-600 dark:text-slate-300"
+                    >
                       {{ temaActual()?.descripcion }}
                     </p>
                   }
@@ -761,35 +1221,56 @@
                 </div>
               </div>
             } @else {
-              <div class="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-xl dark:border-slate-800 dark:bg-slate-900">
-                <p class="text-[10px] font-black uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">
+              <div
+                class="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-xl dark:border-slate-800 dark:bg-slate-900"
+              >
+                <p
+                  class="text-[10px] font-black uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400"
+                >
                   Tema actual
                 </p>
 
-                <h2 class="mt-2 text-xl font-black text-slate-900 dark:text-white sm:text-2xl">
+                <h2
+                  class="mt-2 text-xl font-black text-slate-900 dark:text-white sm:text-2xl"
+                >
                   No hay temas pendientes para esta reunión.
                 </h2>
 
-                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
+                <p
+                  class="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm"
+                >
                   Puedes capturar temas desde la interfaz de Reuniones.
                 </p>
               </div>
             }
           </div>
 
-          <div class="rounded-2xl border border-orange-200 bg-white p-4 shadow-xl dark:border-orange-900/40 dark:bg-slate-900/80">
-            <div class="grid items-center gap-4 lg:grid-cols-[minmax(260px,0.65fr)_minmax(0,1fr)]">
-              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center dark:border-slate-800 dark:bg-slate-950">
-                <p class="text-[10px] font-black uppercase tracking-[0.22em] text-rose-600 dark:text-rose-400">
+          <div
+            class="rounded-2xl border border-orange-200 bg-white p-4 shadow-xl dark:border-orange-900/40 dark:bg-slate-900/80"
+          >
+            <div
+              class="grid items-center gap-4 lg:grid-cols-[minmax(260px,0.65fr)_minmax(0,1fr)]"
+            >
+              <div
+                class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center dark:border-slate-800 dark:bg-slate-950"
+              >
+                <p
+                  class="text-[10px] font-black uppercase tracking-[0.22em] text-rose-600 dark:text-rose-400"
+                >
                   Intervención actual
                 </p>
 
                 @if (intervencionActual()) {
-                  <h3 class="mt-3 truncate text-2xl font-black text-slate-900 dark:text-white sm:text-3xl" [title]="nombreParticipante(intervencionActual())">
+                  <h3
+                    class="mt-3 truncate text-2xl font-black text-slate-900 dark:text-white sm:text-3xl"
+                    [title]="nombreParticipante(intervencionActual())"
+                  >
                     {{ nombreParticipante(intervencionActual()) }}
                   </h3>
 
-                  <p class="mt-2 text-sm font-bold text-slate-500 dark:text-slate-300">
+                  <p
+                    class="mt-2 text-sm font-bold text-slate-500 dark:text-slate-300"
+                  >
                     {{ tipoParticipante(intervencionActual()) }}
                   </p>
 
@@ -803,25 +1284,45 @@
                     Terminar
                   </button>
                 } @else {
-                  <h3 class="mt-3 text-xl font-black text-slate-900 dark:text-white sm:text-2xl">
+                  <h3
+                    class="mt-3 text-xl font-black text-slate-900 dark:text-white sm:text-2xl"
+                  >
                     Sin intervención activa
                   </h3>
 
-                  <p class="mt-2 text-sm font-bold text-slate-500 dark:text-slate-300">
-                    {{ esVisualizador() ? 'Esperando intervención del moderador.' : 'Selecciona “Iniciar intervención” en la cola.' }}
+                  <p
+                    class="mt-2 text-sm font-bold text-slate-500 dark:text-slate-300"
+                  >
+                    {{
+                      esVisualizador()
+                        ? "Esperando intervención del moderador."
+                        : "Selecciona “Iniciar intervención” en la cola."
+                    }}
                   </p>
                 }
               </div>
 
               <div class="text-center">
                 @if (estadoCronometroTexto()) {
-                  <span class="mb-2 inline-flex rounded-full px-4 py-1 text-xs font-black uppercase tracking-wider"
+                  <span
+                    class="mb-2 inline-flex rounded-full px-4 py-1 text-xs font-black uppercase tracking-wider"
                     [class.bg-blue-100]="estadoTiempo() === 'azul'"
                     [class.text-blue-700]="estadoTiempo() === 'azul'"
-                    [class.bg-red-100]="estadoTiempo() === 'rojo' && segundos() < 0"
-                    [class.text-red-700]="estadoTiempo() === 'rojo' && segundos() < 0"
-                    [class.bg-yellow-100]="estadoTiempo() === 'amarillo' || (estadoTiempo() === 'rojo' && segundos() >= 0)"
-                    [class.text-yellow-700]="estadoTiempo() === 'amarillo' || (estadoTiempo() === 'rojo' && segundos() >= 0)">
+                    [class.bg-red-100]="
+                      estadoTiempo() === 'rojo' && segundos() < 0
+                    "
+                    [class.text-red-700]="
+                      estadoTiempo() === 'rojo' && segundos() < 0
+                    "
+                    [class.bg-yellow-100]="
+                      estadoTiempo() === 'amarillo' ||
+                      (estadoTiempo() === 'rojo' && segundos() >= 0)
+                    "
+                    [class.text-yellow-700]="
+                      estadoTiempo() === 'amarillo' ||
+                      (estadoTiempo() === 'rojo' && segundos() >= 0)
+                    "
+                  >
                     {{ estadoCronometroTexto() }}
                   </span>
                 }
@@ -832,16 +1333,24 @@
                   [class.text-yellow-500]="estadoTiempo() === 'amarillo'"
                   [class.text-red-500]="estadoTiempo() === 'rojo'"
                   [class.text-blue-500]="estadoTiempo() === 'azul'"
-                  [class.animate-pulse]="segundos() <= 60 && segundos() >= 0 && estadoTiempo() !== 'azul'"
+                  [class.animate-pulse]="
+                    segundos() <= 60 &&
+                    segundos() >= 0 &&
+                    estadoTiempo() !== 'azul'
+                  "
                 >
                   {{ tiempo() }}
                 </div>
 
-                <p class="mt-1 text-xl font-black text-slate-800 dark:text-slate-100 sm:text-2xl">
+                <p
+                  class="mt-1 text-xl font-black text-slate-800 dark:text-slate-100 sm:text-2xl"
+                >
                   Tiempo asignado: {{ tiempoAsignadoTexto() }}
                 </p>
 
-                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
+                <p
+                  class="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm"
+                >
                   Cronómetro sincronizado con el inicio real de la intervención.
                 </p>
 
@@ -854,8 +1363,14 @@
                       [class.bg-orange-600]="!intervencionesPausadas()"
                       [class.bg-green-700]="intervencionesPausadas()"
                     >
-                      <i class="fa-solid" [class.fa-pause]="!intervencionesPausadas()" [class.fa-play]="intervencionesPausadas()"></i>
-                      <span class="ml-2">{{ intervencionesPausadas() ? 'Reanudar' : 'Pausar' }}</span>
+                      <i
+                        class="fa-solid"
+                        [class.fa-pause]="!intervencionesPausadas()"
+                        [class.fa-play]="intervencionesPausadas()"
+                      ></i>
+                      <span class="ml-2">{{
+                        intervencionesPausadas() ? "Reanudar" : "Pausar"
+                      }}</span>
                     </button>
                   </div>
                 }
@@ -864,32 +1379,49 @@
           </div>
 
           @if (intervencionesPausadas()) {
-            <div class="rounded-2xl border border-orange-300 bg-orange-50 p-4 text-center shadow-xl dark:border-orange-800 dark:bg-orange-950/20">
-              <p class="text-xs font-black uppercase tracking-[0.22em] text-orange-600 dark:text-orange-300">
+            <div
+              class="rounded-2xl border border-orange-300 bg-orange-50 p-4 text-center shadow-xl dark:border-orange-800 dark:bg-orange-950/20"
+            >
+              <p
+                class="text-xs font-black uppercase tracking-[0.22em] text-orange-600 dark:text-orange-300"
+              >
                 Intervenciones pausadas
               </p>
 
-              <h3 class="mt-2 text-xl font-black text-slate-900 dark:text-white sm:text-2xl">
-                La reunión sigue activa, pero no se iniciarán nuevas intervenciones.
+              <h3
+                class="mt-2 text-xl font-black text-slate-900 dark:text-white sm:text-2xl"
+              >
+                La reunión sigue activa, pero no se iniciarán nuevas
+                intervenciones.
               </h3>
             </div>
           }
 
           @if (preparando() && participantePreparando()) {
-            <div class="rounded-2xl border border-yellow-400 bg-yellow-50 p-4 text-center shadow-xl shadow-yellow-200/40 dark:bg-yellow-950/30 dark:shadow-yellow-950/20">
-              <p class="text-xs font-black uppercase tracking-[0.22em] text-yellow-600 dark:text-yellow-300">
+            <div
+              class="rounded-2xl border border-yellow-400 bg-yellow-50 p-4 text-center shadow-xl shadow-yellow-200/40 dark:bg-yellow-950/30 dark:shadow-yellow-950/20"
+            >
+              <p
+                class="text-xs font-black uppercase tracking-[0.22em] text-yellow-600 dark:text-yellow-300"
+              >
                 Prepararse para intervenir
               </p>
 
-              <h2 class="mt-2 break-words text-3xl font-black text-slate-900 dark:text-white sm:text-4xl">
+              <h2
+                class="mt-2 break-words text-3xl font-black text-slate-900 dark:text-white sm:text-4xl"
+              >
                 {{ nombreParticipante(participantePreparando()) }}
               </h2>
 
-              <div class="mx-auto mt-4 grid h-24 w-24 place-items-center rounded-full border-8 border-yellow-400 text-5xl font-black text-yellow-600 animate-pulse dark:text-yellow-300">
+              <div
+                class="mx-auto mt-4 grid h-24 w-24 place-items-center rounded-full border-8 border-yellow-400 text-5xl font-black text-yellow-600 animate-pulse dark:text-yellow-300"
+              >
                 {{ segundosPreparacion() }}
               </div>
 
-              <p class="mt-4 text-base font-bold text-slate-800 dark:text-slate-100">
+              <p
+                class="mt-4 text-base font-bold text-slate-800 dark:text-slate-100"
+              >
                 Tu intervención comenzará en unos segundos.
               </p>
             </div>
@@ -899,7 +1431,9 @@
 
       @if (reunionIniciada()) {
         <aside class="min-w-0 space-y-3">
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-slate-900/80">
+          <div
+            class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-slate-900/80"
+          >
             <div class="flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <h3 class="text-lg font-black text-slate-900 dark:text-white">
@@ -907,11 +1441,21 @@
                 </h3>
 
                 <p class="text-xs text-slate-500 dark:text-slate-400">
-                  {{ esVisualizador() ? 'Seguimiento de solicitudes pendientes.' : (intervencionesPausadas() ? 'Las intervenciones están pausadas.' : (intervencionesAutomaticas() ? 'Modo automático activo.' : 'Modo manual activo.')) }}
+                  {{
+                    esVisualizador()
+                      ? "Seguimiento de solicitudes pendientes."
+                      : intervencionesPausadas()
+                        ? "Las intervenciones están pausadas."
+                        : intervencionesAutomaticas()
+                          ? "Modo automático activo."
+                          : "Modo manual activo."
+                  }}
                 </p>
               </div>
 
-              <span class="inline-flex w-fit rounded-full bg-rose-600 px-4 py-2 text-sm font-black text-white">
+              <span
+                class="inline-flex w-fit rounded-full bg-rose-600 px-4 py-2 text-sm font-black text-white"
+              >
                 {{ cola().length }}
               </span>
             </div>
@@ -920,31 +1464,46 @@
               @for (item of cola(); track item.id; let i = $index) {
                 <div
                   class="rounded-2xl border p-3 transition dark:border-slate-800 dark:bg-slate-950"
-                  [class.border-yellow-400]="i === 0 && !intervencionesPausadas()"
+                  [class.border-yellow-400]="
+                    i === 0 && !intervencionesPausadas()
+                  "
                   [class.bg-yellow-50]="i === 0 && !intervencionesPausadas()"
                   [class.border-orange-300]="intervencionesPausadas()"
                   [class.bg-orange-50]="intervencionesPausadas()"
-                  [class.border-slate-200]="i !== 0 && !intervencionesPausadas()"
+                  [class.border-slate-200]="
+                    i !== 0 && !intervencionesPausadas()
+                  "
                   [class.bg-slate-50]="i !== 0 && !intervencionesPausadas()"
                 >
-                  <p class="break-words text-base font-black text-slate-900 dark:text-white">
+                  <p
+                    class="break-words text-base font-black text-slate-900 dark:text-white"
+                  >
                     {{ nombreParticipante(item) }}
                   </p>
 
-                  <p class="mt-1 break-words text-xs text-slate-600 dark:text-slate-300">
-                    {{ tipoParticipante(item) }} • RFID: {{ rfidParticipante(item) }}
+                  <p
+                    class="mt-1 break-words text-xs text-slate-600 dark:text-slate-300"
+                  >
+                    {{ tipoParticipante(item) }} • RFID:
+                    {{ rfidParticipante(item) }}
                   </p>
 
                   @if (intervencionesPausadas()) {
-                    <span class="mt-2 inline-flex rounded-full bg-orange-500 px-3 py-1 text-[10px] font-black text-white">
+                    <span
+                      class="mt-2 inline-flex rounded-full bg-orange-500 px-3 py-1 text-[10px] font-black text-white"
+                    >
                       PAUSADO
                     </span>
                   } @else if (i === 0) {
-                    <span class="mt-2 inline-flex rounded-full bg-yellow-400 px-3 py-1 text-[10px] font-black text-slate-900">
+                    <span
+                      class="mt-2 inline-flex rounded-full bg-yellow-400 px-3 py-1 text-[10px] font-black text-slate-900"
+                    >
                       PRÓXIMO
                     </span>
                   } @else {
-                    <span class="mt-2 inline-flex rounded-full bg-slate-200 px-3 py-1 text-[10px] font-black text-slate-700 dark:bg-slate-700 dark:text-white">
+                    <span
+                      class="mt-2 inline-flex rounded-full bg-slate-200 px-3 py-1 text-[10px] font-black text-slate-700 dark:bg-slate-700 dark:text-white"
+                    >
                       PENDIENTE
                     </span>
                   }
@@ -954,7 +1513,11 @@
                       type="button"
                       class="mt-3 w-full rounded-xl bg-green-600 px-3 py-2 text-xs font-black text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-40"
                       (click)="iniciarIntervencionManual(item)"
-                      [disabled]="intervencionesPausadas() || !!intervencionActual() || preparando()"
+                      [disabled]="
+                        intervencionesPausadas() ||
+                        !!intervencionActual() ||
+                        preparando()
+                      "
                     >
                       <i class="fa-solid fa-play mr-2"></i>
                       Iniciar intervención
@@ -962,20 +1525,23 @@
                   }
                 </div>
               } @empty {
-                <div class="rounded-2xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                <div
+                  class="rounded-2xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400"
+                >
                   No hay participantes en cola.
                 </div>
               }
             </div>
           </div>
 
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-slate-900/80">
+          <div
+            class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-slate-900/80"
+          >
             <div class="flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <h3 class="text-lg font-black text-slate-900 dark:text-white">
                   Historial de intervenciones
                 </h3>
-
               </div>
 
               @if (!esVisualizador()) {
@@ -989,7 +1555,7 @@
                     [class.fa-eye]="!mostrarHistorialIntervenciones()"
                     [class.fa-eye-slash]="mostrarHistorialIntervenciones()"
                   ></i>
-                  {{ mostrarHistorialIntervenciones() ? 'Ocultar' : 'Ver' }}
+                  {{ mostrarHistorialIntervenciones() ? "Ocultar" : "Ver" }}
                 </button>
               }
             </div>
@@ -997,28 +1563,38 @@
             @if (historialVisible()) {
               <div class="mt-4 max-h-[320px] space-y-3 overflow-y-auto pr-1">
                 @for (item of historial(); track item.id) {
-                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950">
-                  <p class="truncate text-sm font-black text-slate-900 dark:text-white">
-                    <i class="fa-solid fa-check mr-2 text-green-500"></i>
-                    {{ nombreHistorialIntervencion(item) }}
-                  </p>
+                  <div
+                    class="rounded-2xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950"
+                  >
+                    <p
+                      class="truncate text-sm font-black text-slate-900 dark:text-white"
+                    >
+                      <i class="fa-solid fa-check mr-2 text-green-500"></i>
+                      {{ nombreHistorialIntervencion(item) }}
+                    </p>
 
-                  <p class="mt-1 text-xs font-black text-green-600 dark:text-green-400">
-                    {{ item.operacion }}
-                  </p>
+                    <p
+                      class="mt-1 text-xs font-black text-green-600 dark:text-green-400"
+                    >
+                      {{ item.operacion }}
+                    </p>
 
-                  <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    {{ formatearFechaHora(item.created_at) }}
-                  </p>
-                </div>
+                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                      {{ formatearFechaHora(item.created_at) }}
+                    </p>
+                  </div>
                 } @empty {
-                  <div class="rounded-2xl bg-slate-50 p-5 text-center text-xs text-slate-500 dark:bg-slate-950 dark:text-slate-400">
+                  <div
+                    class="rounded-2xl bg-slate-50 p-5 text-center text-xs text-slate-500 dark:bg-slate-950 dark:text-slate-400"
+                  >
                     Aún no hay acciones de intervención.
                   </div>
                 }
               </div>
             } @else {
-              <div class="mt-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5 text-center text-xs font-bold text-slate-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-400">
+              <div
+                class="mt-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5 text-center text-xs font-bold text-slate-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-400"
+              >
                 Historial oculto.
               </div>
             }
@@ -1028,18 +1604,23 @@
     </div>
   </div>
 
-
   @if (mostrarModalVotacion()) {
-    <div class="fixed inset-0 z-[70] bg-slate-950/60 p-4 backdrop-blur-sm" (click)="cerrarModalVotacion()">
-      <div class="mx-auto mt-24 w-full max-w-md rounded-[2rem] border border-slate-700 bg-slate-950 p-5 text-white shadow-2xl" (click)="$event.stopPropagation()">
+    <div
+      class="fixed inset-0 z-[70] bg-slate-950/60 p-4 backdrop-blur-sm"
+      (click)="cerrarModalVotacion()"
+    >
+      <div
+        class="mx-auto mt-24 w-full max-w-md rounded-[2rem] border border-slate-700 bg-slate-950 p-5 text-white shadow-2xl"
+        (click)="$event.stopPropagation()"
+      >
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-[0.25em] text-indigo-300">
+            <p
+              class="text-[10px] font-black uppercase tracking-[0.25em] text-indigo-300"
+            >
               Nueva votación
             </p>
-            <h3 class="mt-1 text-2xl font-black">
-              Configurar votación
-            </h3>
+            <h3 class="mt-1 text-2xl font-black">Configurar votación</h3>
           </div>
 
           <button
@@ -1051,7 +1632,9 @@
           </button>
         </div>
 
-        <label class="mt-6 flex cursor-pointer items-center gap-3 rounded-2xl bg-slate-900 p-4">
+        <label
+          class="mt-6 flex cursor-pointer items-center gap-3 rounded-2xl bg-slate-900 p-4"
+        >
           <input
             type="checkbox"
             class="h-5 w-5 accent-indigo-500"
@@ -1059,8 +1642,12 @@
             (ngModelChange)="incluirInvitadosVotacion.set($event)"
           />
           <span>
-            <span class="block text-sm font-black">Incluir invitados en la votación</span>
-            <span class="block text-xs text-slate-400">Si está apagado, solo podrán votar los miembros.</span>
+            <span class="block text-sm font-black"
+              >Incluir invitados en la votación</span
+            >
+            <span class="block text-xs text-slate-400"
+              >Si está apagado, solo podrán votar los miembros.</span
+            >
           </span>
         </label>
 
@@ -1071,62 +1658,136 @@
           [disabled]="iniciandoVotacion()"
         >
           <i class="fa-solid fa-play mr-2"></i>
-          {{ iniciandoVotacion() ? 'Iniciando...' : 'Votación' }}
+          {{ iniciandoVotacion() ? "Iniciando..." : "Votación" }}
         </button>
       </div>
     </div>
   }
 
-
-
   @if (mostrarModalTiempos()) {
-    <div class="fixed inset-0 z-[75] bg-slate-950/70 p-4 backdrop-blur-sm" (click)="cerrarModalTiempos()">
-      <div class="mx-auto mt-12 max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-[2rem] border border-slate-700 bg-slate-950 p-5 text-white shadow-2xl" (click)="$event.stopPropagation()">
+    <div
+      class="fixed inset-0 z-[75] bg-slate-950/70 p-4 backdrop-blur-sm"
+      (click)="cerrarModalTiempos()"
+    >
+      <div
+        class="mx-auto mt-12 max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-[2rem] border border-slate-700 bg-slate-950 p-5 text-white shadow-2xl"
+        (click)="$event.stopPropagation()"
+      >
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-[0.25em] text-blue-300">Configuración</p>
+            <p
+              class="text-[10px] font-black uppercase tracking-[0.25em] text-blue-300"
+            >
+              Configuración
+            </p>
             <h3 class="mt-1 text-2xl font-black">Tiempos del sistema</h3>
           </div>
-          <button type="button" class="grid h-9 w-9 place-items-center rounded-full bg-slate-800 text-slate-200 transition hover:bg-slate-700" (click)="cerrarModalTiempos()">
+          <button
+            type="button"
+            class="grid h-9 w-9 place-items-center rounded-full bg-slate-800 text-slate-200 transition hover:bg-slate-700"
+            (click)="cerrarModalTiempos()"
+          >
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
 
-        <form class="mt-5 space-y-3" (ngSubmit)="guardarConfiguracionTiempos()">
+        <form
+          class="mt-5 space-y-3"
+          (ngSubmit)="guardarConfiguracionTiempos()"
+        >
           <label class="block rounded-2xl bg-slate-900 p-4">
             <span class="text-sm font-black">Espera entre intervenciones</span>
-            <span class="mt-1 block text-xs text-slate-400">Segundos antes de permitir que avance la siguiente intervención.</span>
-            <input type="number" min="0" max="300" class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm font-black text-white outline-none focus:border-blue-500" [(ngModel)]="tiemposForm.espera" name="espera" />
+            <span class="mt-1 block text-xs text-slate-400"
+              >Segundos antes de permitir que avance la siguiente
+              intervención.</span
+            >
+            <input
+              type="number"
+              min="0"
+              max="300"
+              class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm font-black text-white outline-none focus:border-blue-500"
+              [(ngModel)]="tiemposForm.espera"
+              name="espera"
+            />
           </label>
           <label class="block rounded-2xl bg-slate-900 p-4">
             <span class="text-sm font-black">Tiempo para prepararse</span>
-            <span class="mt-1 block text-xs text-slate-400">Segundos de preparación antes de iniciar la intervención.</span>
-            <input type="number" min="1" max="120" class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm font-black text-white outline-none focus:border-blue-500" [(ngModel)]="tiemposForm.preparacion" name="preparacion" />
+            <span class="mt-1 block text-xs text-slate-400"
+              >Segundos de preparación antes de iniciar la intervención.</span
+            >
+            <input
+              type="number"
+              min="1"
+              max="120"
+              class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm font-black text-white outline-none focus:border-blue-500"
+              [(ngModel)]="tiemposForm.preparacion"
+              name="preparacion"
+            />
           </label>
           <label class="block rounded-2xl bg-slate-900 p-4">
-            <span class="text-sm font-black">Tiempo asignado por intervención</span>
-            <span class="mt-1 block text-xs text-slate-400">Duración del cronómetro de cada participación.</span>
-            <input type="number" min="30" max="7200" class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm font-black text-white outline-none focus:border-blue-500" [(ngModel)]="tiemposForm.intervencion" name="intervencion" />
+            <span class="text-sm font-black"
+              >Tiempo asignado por intervención</span
+            >
+            <span class="mt-1 block text-xs text-slate-400"
+              >Duración del cronómetro de cada participación.</span
+            >
+            <input
+              type="number"
+              min="30"
+              max="7200"
+              class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm font-black text-white outline-none focus:border-blue-500"
+              [(ngModel)]="tiemposForm.intervencion"
+              name="intervencion"
+            />
           </label>
           <label class="block rounded-2xl bg-slate-900 p-4">
-            <span class="text-sm font-black">Visualización de resultado de votación</span>
-            <span class="mt-1 block text-xs text-slate-400">Segundos que el visualizador ve la gráfica final.</span>
-            <input type="number" min="1" max="120" class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm font-black text-white outline-none focus:border-blue-500" [(ngModel)]="tiemposForm.visualizacionVotacion" name="visualizacionVotacion" />
+            <span class="text-sm font-black"
+              >Visualización de resultado de votación</span
+            >
+            <span class="mt-1 block text-xs text-slate-400"
+              >Segundos que el visualizador ve la gráfica final.</span
+            >
+            <input
+              type="number"
+              min="1"
+              max="120"
+              class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm font-black text-white outline-none focus:border-blue-500"
+              [(ngModel)]="tiemposForm.visualizacionVotacion"
+              name="visualizacionVotacion"
+            />
           </label>
           <label class="block rounded-2xl bg-slate-900 p-4">
-            <span class="text-sm font-black">Duración máxima de votación activa</span>
-            <span class="mt-1 block text-xs text-slate-400">Al llegar a este tiempo, la votación se cerrará automáticamente.</span>
-            <input type="number" min="10" max="3600" class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm font-black text-white outline-none focus:border-blue-500" [(ngModel)]="tiemposForm.maximoVotacion" name="maximoVotacion" />
+            <span class="text-sm font-black"
+              >Duración máxima de votación activa</span
+            >
+            <span class="mt-1 block text-xs text-slate-400"
+              >Al llegar a este tiempo, la votación se cerrará
+              automáticamente.</span
+            >
+            <input
+              type="number"
+              min="10"
+              max="3600"
+              class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm font-black text-white outline-none focus:border-blue-500"
+              [(ngModel)]="tiemposForm.maximoVotacion"
+              name="maximoVotacion"
+            />
           </label>
-          <button type="submit" class="w-full rounded-2xl bg-blue-700 px-5 py-4 text-sm font-black text-white transition hover:bg-blue-800 disabled:opacity-40" [disabled]="guardandoTiempos()">
+          <button
+            type="submit"
+            class="w-full rounded-2xl bg-blue-700 px-5 py-4 text-sm font-black text-white transition hover:bg-blue-800 disabled:opacity-40"
+            [disabled]="guardandoTiempos()"
+          >
             <i class="fa-solid fa-floppy-disk mr-2"></i>
-            {{ guardandoTiempos() ? 'Guardando...' : 'Guardar tiempos' }}
+            {{ guardandoTiempos() ? "Guardando..." : "Guardar tiempos" }}
           </button>
         </form>
       </div>
     </div>
   }
-  <div class="fixed bottom-5 left-5 z-50 flex flex-wrap items-center gap-2 sm:bottom-6 sm:left-6">
+  <div
+    class="fixed bottom-5 left-5 z-50 flex flex-wrap items-center gap-2 sm:bottom-6 sm:left-6"
+  >
     <button
       type="button"
       (click)="toggleSonido()"
@@ -1141,7 +1802,7 @@
         [class.fa-volume-high]="sonidoHabilitado()"
         [class.fa-volume-xmark]="!sonidoHabilitado()"
       ></i>
-      {{ sonidoHabilitado() ? 'Sonido activo' : 'Activar sonido' }}
+      {{ sonidoHabilitado() ? "Sonido activo" : "Activar sonido" }}
     </button>
 
     <button
@@ -1150,171 +1811,199 @@
       [disabled]="actualizandoDashboard()"
       class="rounded-2xl border border-slate-300 bg-white px-4 py-3 text-xs font-black text-slate-800 shadow-xl transition hover:-translate-y-0.5 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
     >
-      <i class="fa-solid fa-rotate mr-2" [class.animate-spin]="actualizandoDashboard()"></i>
-      {{ actualizandoDashboard() ? 'Actualizando...' : 'Actualizar' }}
+      <i
+        class="fa-solid fa-rotate mr-2"
+        [class.animate-spin]="actualizandoDashboard()"
+      ></i>
+      {{ actualizandoDashboard() ? "Actualizando..." : "Actualizar" }}
     </button>
   </div>
 
   @if (!esVisualizador()) {
-  <div class="fixed bottom-5 right-5 z-50 sm:bottom-6 sm:right-6">
-    <button
-      type="button"
-      (click)="toggleMenuControl()"
-      class="group relative grid h-20 w-20 place-items-center rounded-[1.75rem] border border-slate-600/70 bg-slate-950 text-white shadow-[0_18px_45px_rgba(0,0,0,0.55)] transition duration-300 hover:-translate-y-1 hover:scale-105 hover:border-rose-400/80 hover:shadow-[0_0_35px_rgba(244,63,94,0.35)] active:scale-95"
-      [class.border-rose-400]="menuControlAbierto()"
-      aria-label="Abrir control flotante"
-      [attr.aria-expanded]="menuControlAbierto()"
-    >
-      <span class="absolute -inset-1 rounded-[1.9rem] bg-rose-500/25 blur-lg opacity-70 transition group-hover:opacity-100"></span>
-      <span class="absolute inset-0 rounded-[1.75rem] bg-slate-950"></span>
+    <div class="fixed bottom-5 right-5 z-50 sm:bottom-6 sm:right-6">
+      <button
+        type="button"
+        (click)="toggleMenuControl()"
+        class="group relative grid h-20 w-20 place-items-center rounded-[1.75rem] border border-slate-600/70 bg-slate-950 text-white shadow-[0_18px_45px_rgba(0,0,0,0.55)] transition duration-300 hover:-translate-y-1 hover:scale-105 hover:border-rose-400/80 hover:shadow-[0_0_35px_rgba(244,63,94,0.35)] active:scale-95"
+        [class.border-rose-400]="menuControlAbierto()"
+        aria-label="Abrir control flotante"
+        [attr.aria-expanded]="menuControlAbierto()"
+      >
+        <span
+          class="absolute -inset-1 rounded-[1.9rem] bg-rose-500/25 blur-lg opacity-70 transition group-hover:opacity-100"
+        ></span>
+        <span class="absolute inset-0 rounded-[1.75rem] bg-slate-950"></span>
 
-      <span class="relative grid h-10 w-12 place-items-center rounded-2xl bg-gradient-to-br from-rose-400 to-pink-600 text-slate-950 shadow-[0_0_22px_rgba(244,63,94,0.55)]">
-        <i
-          class="fa-solid fa-gamepad text-xl"
-          [class.fa-bounce]="!menuControlAbierto()"
-          [class.fa-beat]="menuControlAbierto()"
-        ></i>
-      </span>
+        <span
+          class="relative grid h-10 w-12 place-items-center rounded-2xl bg-gradient-to-br from-rose-400 to-pink-600 text-slate-950 shadow-[0_0_22px_rgba(244,63,94,0.55)]"
+        >
+          <i
+            class="fa-solid fa-gamepad text-xl"
+            [class.fa-bounce]="!menuControlAbierto()"
+            [class.fa-beat]="menuControlAbierto()"
+          ></i>
+        </span>
 
-      <span class="relative -mt-1 text-[9px] font-black uppercase tracking-widest text-slate-200">
-        Control
-      </span>
-    </button>
-  </div>
+        <span
+          class="relative -mt-1 text-[9px] font-black uppercase tracking-widest text-slate-200"
+        >
+          Control
+        </span>
+      </button>
+    </div>
 
-  @if (menuControlAbierto()) {
-    <div
-      class="fixed inset-0 z-[55] bg-slate-950/40 backdrop-blur-[2px]"
-      (click)="cerrarMenuControl()"
-    ></div>
-  }
+    @if (menuControlAbierto()) {
+      <div
+        class="fixed inset-0 z-[55] bg-slate-950/40 backdrop-blur-[2px]"
+        (click)="cerrarMenuControl()"
+      ></div>
+    }
 
-  @if (menuControlAbierto()) {
-    <div class="fixed inset-x-3 bottom-28 z-[60] mx-auto w-auto max-w-md sm:inset-x-auto sm:right-6 sm:w-[390px]">
-      <div class="relative overflow-hidden rounded-[2rem] border border-slate-700/80 bg-slate-950 p-4 text-white shadow-[0_25px_70px_rgba(0,0,0,0.65)]">
-        <div class="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-rose-400 to-transparent"></div>
+    @if (menuControlAbierto()) {
+      <div
+        class="fixed inset-x-3 bottom-28 z-[60] mx-auto w-auto max-w-md sm:inset-x-auto sm:right-6 sm:w-[390px]"
+      >
+        <div
+          class="relative overflow-hidden rounded-[2rem] border border-slate-700/80 bg-slate-950 p-4 text-white shadow-[0_25px_70px_rgba(0,0,0,0.65)]"
+        >
+          <div
+            class="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-rose-400 to-transparent"
+          ></div>
 
-        <div class="mb-4 flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <p class="text-[10px] font-black uppercase tracking-[0.25em] text-rose-400">
-              Control de reunión
-            </p>
+          <div class="mb-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p
+                class="text-[10px] font-black uppercase tracking-[0.25em] text-rose-400"
+              >
+                Control de reunión
+              </p>
 
-            <h3 class="mt-1 truncate text-lg font-black text-white">
-              {{ reunionIniciada() ? 'Menú en sesión' : 'Menú de espera' }}
-            </h3>
+              <h3 class="mt-1 truncate text-lg font-black text-white">
+                {{ reunionIniciada() ? "Menú en sesión" : "Menú de espera" }}
+              </h3>
+            </div>
+
+            <button
+              type="button"
+              (click)="cerrarMenuControl()"
+              class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-slate-800 text-slate-200 transition hover:bg-slate-700"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
           </div>
 
-          <button
-            type="button"
-            (click)="cerrarMenuControl()"
-            class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-slate-800 text-slate-200 transition hover:bg-slate-700"
-          >
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <div class="grid gap-3">
-          @if (!reunionIniciada()) {
-            <button
-              type="button"
-              (click)="iniciarReunion()"
-              class="rounded-2xl bg-green-600 px-4 py-4 text-sm font-black text-white shadow-lg shadow-green-950/30 transition hover:-translate-y-0.5 hover:bg-green-700"
-            >
-              <i class="fa-solid fa-play mr-2"></i>
-              Iniciar reunión
-            </button>
-          }
-
-          @if (reunionIniciada()) {
-
-            @if (!votacionActiva()) {
+          <div class="grid gap-3">
+            @if (!reunionIniciada()) {
               <button
                 type="button"
-                (click)="abrirModalVotacion()"
-                class="rounded-2xl bg-indigo-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-indigo-800"
+                (click)="iniciarReunion()"
+                class="rounded-2xl bg-green-600 px-4 py-4 text-sm font-black text-white shadow-lg shadow-green-950/30 transition hover:-translate-y-0.5 hover:bg-green-700"
               >
-                <i class="fa-solid fa-square-poll-vertical mr-2"></i>
-                Votación
-              </button>
-            } @else {
-              <button
-                type="button"
-                (click)="terminarVotacion()"
-                [disabled]="terminandoVotacion()"
-                class="rounded-2xl bg-red-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <i class="fa-solid fa-chart-pie mr-2"></i>
-                {{ terminandoVotacion() ? 'Terminando votación...' : 'Terminar voto' }}
+                <i class="fa-solid fa-play mr-2"></i>
+                Iniciar reunión
               </button>
             }
 
-            @if (temaActual()) {
+            @if (reunionIniciada()) {
+              @if (!votacionActiva()) {
+                <button
+                  type="button"
+                  (click)="abrirModalVotacion()"
+                  class="rounded-2xl bg-indigo-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-indigo-800"
+                >
+                  <i class="fa-solid fa-square-poll-vertical mr-2"></i>
+                  Votación
+                </button>
+              } @else {
+                <button
+                  type="button"
+                  (click)="terminarVotacion()"
+                  [disabled]="terminandoVotacion()"
+                  class="rounded-2xl bg-red-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <i class="fa-solid fa-chart-pie mr-2"></i>
+                  {{
+                    terminandoVotacion()
+                      ? "Terminando votación..."
+                      : "Terminar voto"
+                  }}
+                </button>
+              }
+
+              @if (temaActual()) {
+                <button
+                  type="button"
+                  (click)="completarTemaActual()"
+                  [disabled]="completandoTemaActual()"
+                  class="rounded-2xl bg-purple-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-purple-800 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <i class="fa-solid fa-list-check mr-2"></i>
+                  {{
+                    completandoTemaActual()
+                      ? "Completando tema..."
+                      : "Completar tema actual"
+                  }}
+                </button>
+              }
+
               <button
                 type="button"
-                (click)="completarTemaActual()"
-                [disabled]="completandoTemaActual()"
-                class="rounded-2xl bg-purple-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-purple-800 disabled:cursor-not-allowed disabled:opacity-40"
+                (click)="toggleIntervencionesAutomaticas()"
+                class="rounded-2xl px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:brightness-110"
+                [class.bg-green-700]="intervencionesAutomaticas()"
+                [class.bg-slate-800]="!intervencionesAutomaticas()"
               >
-                <i class="fa-solid fa-list-check mr-2"></i>
-                {{ completandoTemaActual() ? 'Completando tema...' : 'Completar tema actual' }}
+                <i
+                  class="fa-solid"
+                  [class.fa-toggle-on]="intervencionesAutomaticas()"
+                  [class.fa-toggle-off]="!intervencionesAutomaticas()"
+                ></i>
+
+                <span class="ml-2">
+                  {{
+                    intervencionesAutomaticas()
+                      ? "Automáticas activas"
+                      : "Automáticas inactivas"
+                  }}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                (click)="abrirModalTiempos()"
+                class="rounded-2xl bg-blue-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-blue-800"
+              >
+                <i class="fa-solid fa-clock mr-2"></i>
+                Tiempos
+              </button>
+
+              <button
+                type="button"
+                (click)="terminarReunion()"
+                class="rounded-2xl bg-orange-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-orange-800"
+              >
+                <i class="fa-solid fa-square mr-2"></i>
+                Terminar reunión
               </button>
             }
 
-            <button
-              type="button"
-              (click)="toggleIntervencionesAutomaticas()"
-              class="rounded-2xl px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:brightness-110"
-              [class.bg-green-700]="intervencionesAutomaticas()"
-              [class.bg-slate-800]="!intervencionesAutomaticas()"
+            <a
+              routerLink="/reuniones"
+              (click)="cerrarMenuControl()"
+              class="rounded-2xl bg-slate-700 px-4 py-4 text-center text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-slate-600"
             >
-              <i
-                class="fa-solid"
-                [class.fa-toggle-on]="intervencionesAutomaticas()"
-                [class.fa-toggle-off]="!intervencionesAutomaticas()"
-              ></i>
-
-              <span class="ml-2">
-                {{ intervencionesAutomaticas() ? 'Automáticas activas' : 'Automáticas inactivas' }}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              (click)="abrirModalTiempos()"
-              class="rounded-2xl bg-blue-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-blue-800"
-            >
-              <i class="fa-solid fa-clock mr-2"></i>
-              Tiempos
-            </button>
-
-            <button
-              type="button"
-              (click)="terminarReunion()"
-              class="rounded-2xl bg-orange-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-orange-800"
-            >
-              <i class="fa-solid fa-square mr-2"></i>
-              Terminar reunión
-            </button>
-          }
-
-          <a
-            routerLink="/reuniones"
-            (click)="cerrarMenuControl()"
-            class="rounded-2xl bg-slate-700 px-4 py-4 text-center text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-slate-600"
-          >
-            <i class="fa-solid fa-calendar-days mr-2"></i>
-            Ir a reuniones
-          </a>
+              <i class="fa-solid fa-calendar-days mr-2"></i>
+              Ir a reuniones
+            </a>
+          </div>
         </div>
       </div>
-    </div>
+    }
   }
-  }
-
 
   @if (toast()) {
-    <div class="fixed right-4 top-4 z-[90] max-w-sm rounded-2xl border px-4 py-3 text-sm font-black shadow-2xl"
+    <div
+      class="fixed right-4 top-4 z-[90] max-w-sm rounded-2xl border px-4 py-3 text-sm font-black shadow-2xl"
       [class.border-green-300]="toast()?.tipo === 'success'"
       [class.bg-green-50]="toast()?.tipo === 'success'"
       [class.text-green-800]="toast()?.tipo === 'success'"
@@ -1323,10 +2012,15 @@
       [class.text-red-800]="toast()?.tipo === 'error'"
       [class.border-blue-300]="toast()?.tipo === 'info'"
       [class.bg-blue-50]="toast()?.tipo === 'info'"
-      [class.text-blue-800]="toast()?.tipo === 'info'">
-      <i class="fa-solid mr-2" [class.fa-circle-check]="toast()?.tipo === 'success'" [class.fa-triangle-exclamation]="toast()?.tipo === 'error'" [class.fa-circle-info]="toast()?.tipo === 'info'"></i>
+      [class.text-blue-800]="toast()?.tipo === 'info'"
+    >
+      <i
+        class="fa-solid mr-2"
+        [class.fa-circle-check]="toast()?.tipo === 'success'"
+        [class.fa-triangle-exclamation]="toast()?.tipo === 'error'"
+        [class.fa-circle-info]="toast()?.tipo === 'info'"
+      ></i>
       {{ toast()?.mensaje }}
     </div>
   }
-
 </section>

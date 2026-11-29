@@ -29,3 +29,5 @@ export const environment = {
 
 //  && cp -r dist/sistema-participaciones-front/browser/* ../turnos-consejo-production && cd ../turnos-consejo-production  && cd ../frontend_angular
 // && git status && git add . && git commit -m "puertos" && git push origin main && cd ../frontend_angular
+
+// npx ng serve --ssl --host 0.0.0.0
