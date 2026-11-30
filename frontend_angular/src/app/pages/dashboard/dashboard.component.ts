@@ -1,16 +1,16 @@
-import { Component, OnDestroy, OnInit, computed, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
-import { ApiService } from '../../core/services/api.service';
-import { RealtimeService } from '../../core/services/realtime.service';
-import { AuthService } from '../../core/services/auth.service';
+import { Component, OnDestroy, OnInit, computed, signal } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { FormsModule } from "@angular/forms";
+import { RouterLink } from "@angular/router";
+import { ApiService } from "../../core/services/api.service";
+import { RealtimeService } from "../../core/services/realtime.service";
+import { AuthService } from "../../core/services/auth.service";
 
 @Component({
-  selector: 'app-dashboard',
+  selector: "app-dashboard",
   standalone: true,
   imports: [CommonModule, RouterLink, FormsModule],
-  templateUrl: './dashboard.component.html',
+  templateUrl: "./dashboard.component.html",
 })
 export class DashboardComponent implements OnInit, OnDestroy {
   reunion = signal<any>({
@@ -41,12 +41,15 @@ export class DashboardComponent implements OnInit, OnDestroy {
   });
   mostrarModalVotacion = signal(false);
   incluirInvitadosVotacion = signal(false);
-  nombreVotacionGuardar = signal('');
+  nombreVotacionGuardar = signal("");
   iniciandoVotacion = signal(false);
   terminandoVotacion = signal(false);
   guardandoVotacion = signal(false);
   mostrarResultadoVotacionVisualizador = signal(true);
-  toast = signal<{ tipo: 'success' | 'error' | 'info'; mensaje: string } | null>(null);
+  toast = signal<{
+    tipo: "success" | "error" | "info";
+    mensaje: string;
+  } | null>(null);
   tiempoVisualizacionVotacionMs = signal(7000);
   tiempoEsperaEntreIntervencionesSeg = signal(10);
   tiempoPreparacionSeg = signal(10);
@@ -61,7 +64,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
     visualizacionVotacion: 7,
     maximoVotacion: 120,
   };
-  private inicioVisualIntervencion = signal<{ id: number; inicioMs: number } | null>(null);
+  private inicioVisualIntervencion = signal<{
+    id: number;
+    inicioMs: number;
+  } | null>(null);
 
   temaActual = signal<any>(null);
   loadingTemaActual = signal(false);
@@ -72,10 +78,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
   preparando = signal(false);
   participantePreparando = signal<any>(null);
 
-  horaActual = signal('');
-  fechaActual = signal('');
+  horaActual = signal("");
+  fechaActual = signal("");
   modoPresentacion = signal(false);
-  sonidoHabilitado = signal(sessionStorage.getItem('sonidoDashboard') !== '0');
+  sonidoHabilitado = signal(sessionStorage.getItem("sonidoDashboard") !== "0");
   actualizandoDashboard = signal(false);
 
   private audioContext: AudioContext | null = null;
@@ -92,25 +98,33 @@ export class DashboardComponent implements OnInit, OnDestroy {
   };
 
   private removerEscuchasActivacionAudio(): void {
-    document.removeEventListener('pointerdown', this.activarAudioConPrimeraInteraccion);
-    document.removeEventListener('keydown', this.activarAudioConPrimeraInteraccion);
+    document.removeEventListener(
+      "pointerdown",
+      this.activarAudioConPrimeraInteraccion,
+    );
+    document.removeEventListener(
+      "keydown",
+      this.activarAudioConPrimeraInteraccion,
+    );
   }
 
   private normalizarRolUsuario(role: any): string {
-    if (!role) return '';
+    if (!role) return "";
 
-    if (typeof role === 'string') {
+    if (typeof role === "string") {
       return role.trim().toLowerCase();
     }
 
     return String(
       role?.name ??
-      role?.nombre ??
-      role?.role ??
-      role?.rol ??
-      role?.guard_name ??
-      ''
-    ).trim().toLowerCase();
+        role?.nombre ??
+        role?.role ??
+        role?.rol ??
+        role?.guard_name ??
+        "",
+    )
+      .trim()
+      .toLowerCase();
   }
 
   esVisualizador = computed(() => {
@@ -120,20 +134,20 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     const tieneRolOperativo = roles.some((role: string) =>
       [
-        'super admin',
-        'super-admin',
-        'super_admin',
-        'admin',
-        'administrador',
-        'moderador',
-      ].includes(role)
+        "super admin",
+        "super-admin",
+        "super_admin",
+        "admin",
+        "administrador",
+        "moderador",
+      ].includes(role),
     );
 
     if (tieneRolOperativo) {
       return false;
     }
 
-    return roles.includes('visualizador');
+    return roles.includes("visualizador");
   });
   intervencionesPausadas = signal(false);
   menuControlAbierto = signal(false);
@@ -149,7 +163,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   private preparacionId: any = null;
   private relojId: any = null;
   private votacionVisualizadorTimer: any = null;
-  private ultimaVotacionFinalizadaVisualizadorKey = '';
+  private ultimaVotacionFinalizadaVisualizadorKey = "";
 
   private iniciandoAutomatico = false;
   private finalizandoAutomatico = false;
@@ -159,19 +173,24 @@ export class DashboardComponent implements OnInit, OnDestroy {
   private readonly LIMITE_HISTORIAL_DASHBOARD = 10;
 
   mostrarHistorialIntervenciones = signal(
-    sessionStorage.getItem('mostrarHistorialDashboard') === '1'
+    sessionStorage.getItem("mostrarHistorialDashboard") === "1",
   );
 
-  historialVisible = computed(() =>
-    this.mostrarHistorialIntervenciones()
-  );
+  historialVisible = computed(() => this.mostrarHistorialIntervenciones());
 
-  votacionActiva = computed(() =>
-    String(this.votacion()?.status || '').trim().toLowerCase() === 'activa'
+  votacionActiva = computed(
+    () =>
+      String(this.votacion()?.status || "")
+        .trim()
+        .toLowerCase() === "activa",
   );
 
   votacionFinalizada = computed(() =>
-    ['finalizada', 'guardada'].includes(String(this.votacion()?.status || '').trim().toLowerCase())
+    ["finalizada", "guardada"].includes(
+      String(this.votacion()?.status || "")
+        .trim()
+        .toLowerCase(),
+    ),
   );
 
   mostrarBloqueVotacionDashboard = computed(() => {
@@ -183,17 +202,25 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   porcentajeVotacionSi = computed(() => {
     const total = Number(this.resultadosVotacion()?.total || 0);
-    return total ? Math.round((Number(this.resultadosVotacion()?.si || 0) / total) * 100) : 0;
+    return total
+      ? Math.round((Number(this.resultadosVotacion()?.si || 0) / total) * 100)
+      : 0;
   });
 
   porcentajeVotacionNo = computed(() => {
     const total = Number(this.resultadosVotacion()?.total || 0);
-    return total ? Math.round((Number(this.resultadosVotacion()?.no || 0) / total) * 100) : 0;
+    return total
+      ? Math.round((Number(this.resultadosVotacion()?.no || 0) / total) * 100)
+      : 0;
   });
 
   porcentajeVotacionAbstencion = computed(() => {
     const total = Number(this.resultadosVotacion()?.total || 0);
-    return total ? Math.round((Number(this.resultadosVotacion()?.abstencion || 0) / total) * 100) : 0;
+    return total
+      ? Math.round(
+          (Number(this.resultadosVotacion()?.abstencion || 0) / total) * 100,
+        )
+      : 0;
   });
 
   graficaVotacionStyle = computed(() => {
@@ -201,7 +228,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     if (!total) {
       return {
-        background: 'conic-gradient(#cbd5e1 0deg 360deg)',
+        background: "conic-gradient(#cbd5e1 0deg 360deg)",
       };
     }
 
@@ -215,46 +242,46 @@ export class DashboardComponent implements OnInit, OnDestroy {
   });
 
   intervencionesAutomaticas = computed(() =>
-    Boolean(this.reunion()?.intervenciones_automaticas)
+    Boolean(this.reunion()?.intervenciones_automaticas),
   );
 
   private historialInicioId = Number(
-    sessionStorage.getItem('historialInicioId') || 0
+    sessionStorage.getItem("historialInicioId") || 0,
   );
 
   reunionIniciada = computed(() => {
     const status = String(
-      this.reunion()?.status || this.reunion()?.estado || ''
+      this.reunion()?.status || this.reunion()?.estado || "",
     ).toLowerCase();
 
-    return status === 'activa';
+    return status === "activa";
   });
 
   tituloPrincipal = computed(() => {
     const reunion = this.reunion();
 
     if (!reunion?.id) {
-      return 'Esperando Reunión';
+      return "Esperando Reunión";
     }
 
-    return reunion?.titulo || reunion?.sesion || 'Esperando Reunión';
+    return reunion?.titulo || reunion?.sesion || "Esperando Reunión";
   });
 
   estadoPrincipal = computed(() => {
     const reunion = this.reunion();
 
     if (!reunion?.id) {
-      return 'Sin reunión';
+      return "Sin reunión";
     }
 
-    return reunion?.status || reunion?.estado || 'Programada';
+    return reunion?.status || reunion?.estado || "Programada";
   });
 
   tiempoReunion = computed(() => {
     const reunion = this.reunion();
 
     if (!this.reunionIniciada() || !reunion?.inicio_real_at) {
-      return '00:00:00';
+      return "00:00:00";
     }
 
     const inicio = new Date(reunion.inicio_real_at).getTime();
@@ -278,7 +305,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     const actualId = Number(actual.id || 0);
     const override = this.inicioVisualIntervencion();
-    const inicioOverride = override && override.id === actualId ? override.inicioMs : null;
+    const inicioOverride =
+      override && override.id === actualId ? override.inicioMs : null;
     const inicioBackend = new Date(actual.inicio_real_at).getTime();
     const inicio = inicioOverride ?? inicioBackend;
 
@@ -323,32 +351,35 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const min = Math.floor(abs / 60);
     const sec = abs % 60;
 
-    return `${excedido ? '+' : ''}${min}:${sec.toString().padStart(2, '0')}`;
+    return `${excedido ? "+" : ""}${min}:${sec.toString().padStart(2, "0")}`;
   });
 
   estadoTiempo = computed(() => {
     const segundos = this.segundos();
 
-    if (this.intervencionesPausadas() || this.votacionActiva()) return 'azul';
-    if (segundos < 0) return 'rojo';
+    if (this.intervencionesPausadas() || this.votacionActiva()) return "azul";
+    if (segundos < 0) return "rojo";
 
     const total = Math.max(1, this.tiempoIntervencionSeg());
     const verdeHasta = Math.ceil(total * 0.6);
     const amarilloHasta = Math.ceil(total * 0.2);
 
-    if (segundos > verdeHasta) return 'verde';
-    if (segundos > amarilloHasta) return 'amarillo';
-    return 'rojo';
+    if (segundos > verdeHasta) return "verde";
+    if (segundos > amarilloHasta) return "amarillo";
+    return "rojo";
   });
 
-  tiempoAsignadoTexto = computed(() => this.formatearMinutosSegundos(this.tiempoIntervencionSeg()));
+  tiempoAsignadoTexto = computed(() =>
+    this.formatearMinutosSegundos(this.tiempoIntervencionSeg()),
+  );
 
   estadoCronometroTexto = computed(() => {
-    if (this.votacionActiva() && this.intervencionActual()) return 'Pausado por votación';
-    if (this.intervencionesPausadas()) return 'Pausado';
-    if (this.segundos() < 0) return 'Tiempo excedido';
-    if (this.segundos() <= 60) return 'Último minuto';
-    return '';
+    if (this.votacionActiva() && this.intervencionActual())
+      return "Pausado por votación";
+    if (this.intervencionesPausadas()) return "Pausado";
+    if (this.segundos() < 0) return "Tiempo excedido";
+    if (this.segundos() <= 60) return "Último minuto";
+    return "";
   });
 
   fechaReunion = computed(() => this.formatearFecha(this.reunion()?.fecha));
@@ -357,8 +388,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const inicio = this.formatearHora(this.reunion()?.hora_inicio);
     const fin = this.formatearHora(this.reunion()?.hora_fin);
 
-    if (inicio === 'Sin hora' && fin === 'Sin hora') {
-      return 'Horario previsto no registrado';
+    if (inicio === "Sin hora" && fin === "Sin hora") {
+      return "Horario previsto no registrado";
     }
 
     return `${inicio} - ${fin}`;
@@ -367,27 +398,33 @@ export class DashboardComponent implements OnInit, OnDestroy {
   private fullscreenHandler = () => {
     if (!document.fullscreenElement && this.modoPresentacion()) {
       this.modoPresentacion.set(false);
-      document.body.classList.remove('modo-presentacion');
-      window.dispatchEvent(new Event('modo-presentacion-change'));
+      document.body.classList.remove("modo-presentacion");
+      window.dispatchEvent(new Event("modo-presentacion-change"));
     }
   };
 
   constructor(
     private api: ApiService,
     private realtime: RealtimeService,
-    private auth: AuthService
+    private auth: AuthService,
   ) {}
 
   ngOnInit(): void {
     this.detenerTimers();
 
-    if (sessionStorage.getItem('sonidoDashboard') === null) {
-      sessionStorage.setItem('sonidoDashboard', '1');
+    if (sessionStorage.getItem("sonidoDashboard") === null) {
+      sessionStorage.setItem("sonidoDashboard", "1");
     }
 
     if (this.sonidoHabilitado()) {
-      document.addEventListener('pointerdown', this.activarAudioConPrimeraInteraccion);
-      document.addEventListener('keydown', this.activarAudioConPrimeraInteraccion);
+      document.addEventListener(
+        "pointerdown",
+        this.activarAudioConPrimeraInteraccion,
+      );
+      document.addEventListener(
+        "keydown",
+        this.activarAudioConPrimeraInteraccion,
+      );
     }
 
     this.cargarConfiguracionTiempos();
@@ -405,7 +442,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.loadData(false);
     }, 60000);
 
-    document.addEventListener('fullscreenchange', this.fullscreenHandler);
+    document.addEventListener("fullscreenchange", this.fullscreenHandler);
 
     this.iniciarSocketDashboard();
   }
@@ -414,48 +451,48 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.detenerTimers();
     this.removerEscuchasActivacionAudio();
 
-    this.realtime.off('reunion:updated');
-    this.realtime.off('intervenciones:updated');
-    this.realtime.off('dashboard:updated');
-    this.realtime.off('tema:updated');
-    this.realtime.off('participantes:updated');
-    this.realtime.off('lugares:updated');
-    this.realtime.off('votacion:updated');
+    this.realtime.off("reunion:updated");
+    this.realtime.off("intervenciones:updated");
+    this.realtime.off("dashboard:updated");
+    this.realtime.off("tema:updated");
+    this.realtime.off("participantes:updated");
+    this.realtime.off("lugares:updated");
+    this.realtime.off("votacion:updated");
 
-    document.removeEventListener('fullscreenchange', this.fullscreenHandler);
-    document.body.classList.remove('modo-presentacion');
-    window.dispatchEvent(new Event('modo-presentacion-change'));
+    document.removeEventListener("fullscreenchange", this.fullscreenHandler);
+    document.body.classList.remove("modo-presentacion");
+    window.dispatchEvent(new Event("modo-presentacion-change"));
   }
 
   private iniciarSocketDashboard(): void {
     this.realtime.connect();
 
-    this.realtime.on('reunion:updated', async () => {
+    this.realtime.on("reunion:updated", async () => {
       await this.loadData(false);
     });
 
-    this.realtime.on('intervenciones:updated', async () => {
+    this.realtime.on("intervenciones:updated", async () => {
       await this.loadData(false);
     });
 
-    this.realtime.on('dashboard:updated', async () => {
+    this.realtime.on("dashboard:updated", async () => {
       await this.loadData(false);
     });
 
-    this.realtime.on('tema:updated', async () => {
+    this.realtime.on("tema:updated", async () => {
       await this.cargarTemaActual();
       await this.loadData(false);
     });
 
-    this.realtime.on('participantes:updated', async () => {
+    this.realtime.on("participantes:updated", async () => {
       await this.loadData(false);
     });
 
-    this.realtime.on('lugares:updated', async () => {
+    this.realtime.on("lugares:updated", async () => {
       await this.loadData(false);
     });
 
-    this.realtime.on('votacion:updated', async () => {
+    this.realtime.on("votacion:updated", async () => {
       await this.cargarVotacion();
       await this.loadData(false);
     });
@@ -484,14 +521,17 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   toggleMenuControl(): void {
-    this.menuControlAbierto.update(v => !v);
+    this.menuControlAbierto.update((v) => !v);
   }
 
   cerrarMenuControl(): void {
     this.menuControlAbierto.set(false);
   }
 
-  mostrarToast(mensaje: string, tipo: 'success' | 'error' | 'info' = 'info'): void {
+  mostrarToast(
+    mensaje: string,
+    tipo: "success" | "error" | "info" = "info",
+  ): void {
     this.toast.set({ mensaje: this.traducirError(mensaje), tipo });
     setTimeout(() => {
       if (this.toast()?.mensaje === this.traducirError(mensaje)) {
@@ -501,18 +541,20 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   private traducirError(mensaje: string): string {
-    const texto = String(mensaje || '').trim();
+    const texto = String(mensaje || "").trim();
     const mapa: Record<string, string> = {
-      'Unauthenticated.': 'No has iniciado sesión.',
-      'The given data was invalid.': 'Los datos no son válidos.',
-      'Network Error': 'No se pudo conectar con el servidor.',
-      'Request failed with status code 500': 'Ocurrió un error interno del servidor.',
-      'Request failed with status code 404': 'No se encontró el recurso solicitado.',
-      'Request failed with status code 403': 'No tienes permiso para realizar esta acción.',
+      "Unauthenticated.": "No has iniciado sesión.",
+      "The given data was invalid.": "Los datos no son válidos.",
+      "Network Error": "No se pudo conectar con el servidor.",
+      "Request failed with status code 500":
+        "Ocurrió un error interno del servidor.",
+      "Request failed with status code 404":
+        "No se encontró el recurso solicitado.",
+      "Request failed with status code 403":
+        "No tienes permiso para realizar esta acción.",
     };
-    return mapa[texto] || texto || 'Ocurrió un error inesperado.';
+    return mapa[texto] || texto || "Ocurrió un error inesperado.";
   }
-
 
   async actualizarDashboardManual(): Promise<void> {
     if (this.actualizandoDashboard()) return;
@@ -522,10 +564,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
     try {
       await this.cargarConfiguracionTiempos();
       await this.loadData(false);
-      this.mostrarToast('Dashboard actualizado correctamente.', 'success');
+      this.mostrarToast("Dashboard actualizado correctamente.", "success");
     } catch (error) {
-      console.error('Error actualizando Dashboard:', error);
-      this.mostrarToast('No se pudo actualizar el Dashboard.', 'error');
+      console.error("Error actualizando Dashboard:", error);
+      this.mostrarToast("No se pudo actualizar el Dashboard.", "error");
     } finally {
       this.actualizandoDashboard.set(false);
     }
@@ -535,11 +577,17 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const nuevoEstado = !this.sonidoHabilitado();
 
     this.sonidoHabilitado.set(nuevoEstado);
-    sessionStorage.setItem('sonidoDashboard', nuevoEstado ? '1' : '0');
+    sessionStorage.setItem("sonidoDashboard", nuevoEstado ? "1" : "0");
 
     if (nuevoEstado) {
-      document.addEventListener('pointerdown', this.activarAudioConPrimeraInteraccion);
-      document.addEventListener('keydown', this.activarAudioConPrimeraInteraccion);
+      document.addEventListener(
+        "pointerdown",
+        this.activarAudioConPrimeraInteraccion,
+      );
+      document.addEventListener(
+        "keydown",
+        this.activarAudioConPrimeraInteraccion,
+      );
 
       await this.prepararAudioDashboard();
       this.reproducirSonidoIntervencion(true);
@@ -560,11 +608,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
         this.audioContext = new AudioContextClass();
       }
 
-      if (this.audioContext.state === 'suspended') {
+      if (this.audioContext.state === "suspended") {
         await this.audioContext.resume();
       }
     } catch (error) {
-      console.warn('No se pudo activar el sonido del Dashboard:', error);
+      console.warn("No se pudo activar el sonido del Dashboard:", error);
     }
   }
 
@@ -581,18 +629,22 @@ export class DashboardComponent implements OnInit, OnDestroy {
         this.audioContext = new AudioContextClass();
       }
 
-      if (this.audioContext.state === 'suspended') {
+      if (this.audioContext.state === "suspended") {
         this.audioContext.resume();
       }
 
       const ctx = this.audioContext;
       const ahora = ctx.currentTime;
 
-      const crearNota = (inicio: number, frecuencia: number, duracion: number) => {
+      const crearNota = (
+        inicio: number,
+        frecuencia: number,
+        duracion: number,
+      ) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
 
-        osc.type = 'sine';
+        osc.type = "sine";
         osc.frequency.setValueAtTime(frecuencia, inicio);
 
         gain.gain.setValueAtTime(0.0001, inicio);
@@ -609,7 +661,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       crearNota(ahora, 740, 0.18);
       crearNota(ahora + 0.16, 988, 0.22);
     } catch (error) {
-      console.warn('No se pudo reproducir el sonido de intervención:', error);
+      console.warn("No se pudo reproducir el sonido de intervención:", error);
     }
   }
 
@@ -618,13 +670,17 @@ export class DashboardComponent implements OnInit, OnDestroy {
     return id === null || id === undefined ? null : String(id);
   }
 
-  private revisarSonidoIntervencion(actual: any, preparando: any, pendientes: any[]): void {
+  private revisarSonidoIntervencion(
+    actual: any,
+    preparando: any,
+    pendientes: any[],
+  ): void {
     const actualId = this.obtenerIdSonido(actual);
     const preparandoId = this.obtenerIdSonido(preparando);
     const colaIds = new Set(
       (pendientes || [])
         .map((item: any) => this.obtenerIdSonido(item))
-        .filter((id: string | null): id is string => Boolean(id))
+        .filter((id: string | null): id is string => Boolean(id)),
     );
 
     if (!this.sonidoMarcadoresInicializados) {
@@ -642,7 +698,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       Boolean(preparandoId) && preparandoId !== this.ultimoPreparandoSonidoId;
 
     const hayNuevaSolicitudEnCola = [...colaIds].some(
-      id => !this.ultimosColaSonidoIds.has(id)
+      (id) => !this.ultimosColaSonidoIds.has(id),
     );
 
     this.ultimoActualSonidoId = actualId;
@@ -753,7 +809,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
           : this.serverNowMs();
 
         this.pausaIntervencionIniciaAt.set(
-          Number.isNaN(pausaMs) ? this.serverNowMs() : pausaMs
+          Number.isNaN(pausaMs) ? this.serverNowMs() : pausaMs,
         );
       }
 
@@ -765,7 +821,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   private async cargarReunionActiva(): Promise<void> {
     try {
-      const res: any = await this.api.get('/reuniones-activa');
+      const res: any = await this.api.get("/reuniones-activa");
 
       this.sincronizarHoraServidor(this.obtenerServerNow(res));
 
@@ -788,7 +844,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
         this.intervencionesPausadas.set(false);
       }
     } catch (error) {
-      console.error('Error cargando reunión activa:', error);
+      console.error("Error cargando reunión activa:", error);
       this.reunion.set(this.placeholderReunion());
       this.temaActual.set(null);
     }
@@ -805,12 +861,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.loadingTemaActual.set(true);
 
     try {
-      const res: any = await this.api.get(`/reuniones/${reunion.id}/tema-actual`);
+      const res: any = await this.api.get(
+        `/reuniones/${reunion.id}/tema-actual`,
+      );
       const tema = this.obtenerPayload(res);
 
       this.temaActual.set(tema?.id ? tema : null);
     } catch (error) {
-      console.error('Error cargando tema actual:', error);
+      console.error("Error cargando tema actual:", error);
       this.temaActual.set(null);
     } finally {
       this.loadingTemaActual.set(false);
@@ -827,13 +885,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.completandoTemaActual.set(true);
 
     try {
-      const res: any = await this.api.post(`/temas-reunion/${tema.id}/completar`, {});
+      const res: any = await this.api.post(
+        `/temas-reunion/${tema.id}/completar`,
+        {},
+      );
       const data = this.obtenerPayload(res);
 
       const siguienteTema =
-        data?.siguiente_tema ??
-        data?.data?.siguiente_tema ??
-        null;
+        data?.siguiente_tema ?? data?.data?.siguiente_tema ?? null;
 
       this.temaActual.set(siguienteTema?.id ? siguienteTema : null);
 
@@ -841,21 +900,17 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
       this.cerrarMenuControl();
     } catch (error) {
-      console.error('Error completando tema actual:', error);
-      this.mostrarToast('No se pudo completar el tema actual.', 'error');
+      console.error("Error completando tema actual:", error);
+      this.mostrarToast("No se pudo completar el tema actual.", "error");
     } finally {
       this.completandoTemaActual.set(false);
     }
   }
 
   private async obtenerUltimoHistorialId(): Promise<number> {
-    const res: any = await this.api.get('/dashboard/historial-intervenciones');
+    const res: any = await this.api.get("/dashboard/historial-intervenciones");
 
-    const items =
-      res?.data?.data?.data ??
-      res?.data?.data ??
-      res?.data ??
-      [];
+    const items = res?.data?.data?.data ?? res?.data?.data ?? res?.data ?? [];
 
     if (!Array.isArray(items) || items.length === 0) {
       return 0;
@@ -874,28 +929,30 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
 
     try {
-      const res: any = await this.api.get('/dashboard/intervenciones');
+      const res: any = await this.api.get("/dashboard/intervenciones");
 
       this.sincronizarHoraServidor(this.obtenerServerNow(res));
 
       const data = this.obtenerPayload(res) ?? [];
-      const lista = Array.isArray(data) ? data : data.data ?? [];
+      const lista = Array.isArray(data) ? data : (data.data ?? []);
 
       const visibles = lista.filter((item: any) =>
-        ['aun no intervino', 'preparando', 'interviniendo'].includes(item.status)
+        ["aun no intervino", "preparando", "interviniendo"].includes(
+          item.status,
+        ),
       );
 
       const actual =
-        visibles.find((item: any) => item.status === 'interviniendo') ?? null;
+        visibles.find((item: any) => item.status === "interviniendo") ?? null;
 
       const preparando =
-        visibles.find((item: any) => item.status === 'preparando') ?? null;
+        visibles.find((item: any) => item.status === "preparando") ?? null;
 
       const pendientes = visibles
-        .filter((item: any) => item.status === 'aun no intervino')
+        .filter((item: any) => item.status === "aun no intervino")
         .sort(
           (a: any, b: any) =>
-            new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+            new Date(a.created_at).getTime() - new Date(b.created_at).getTime(),
         );
 
       this.sincronizarPausaConIntervencion(actual);
@@ -917,9 +974,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
           ? new Date(preparando.preparacion_inicia_at).getTime()
           : NaN;
 
-        this.preparacionIniciaAt.set(
-          Number.isNaN(prepMs) ? null : prepMs
-        );
+        this.preparacionIniciaAt.set(Number.isNaN(prepMs) ? null : prepMs);
       } else if (!this.iniciandoAutomatico) {
         this.limpiarPreparacion();
       }
@@ -960,12 +1015,17 @@ export class DashboardComponent implements OnInit, OnDestroy {
         return;
       }
 
-      if (!actual && !preparando && pendientes.length === 0 && !this.preparando()) {
+      if (
+        !actual &&
+        !preparando &&
+        pendientes.length === 0 &&
+        !this.preparando()
+      ) {
         this.participantePreparando.set(null);
         this.preparacionIniciaAt.set(null);
       }
     } catch (error) {
-      console.error('Error cargando intervenciones:', error);
+      console.error("Error cargando intervenciones:", error);
     }
   }
 
@@ -979,7 +1039,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     if (this.intervencionPausadaId !== actualId) {
       this.intervencionPausadaId = actualId;
-      this.pausaAcumuladaIntervencionMs.set(this.obtenerPausaAcumuladaGuardada(actualId));
+      this.pausaAcumuladaIntervencionMs.set(
+        this.obtenerPausaAcumuladaGuardada(actualId),
+      );
 
       if (this.intervencionesPausadas()) {
         const reunion = this.reunion();
@@ -989,7 +1051,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
           : this.serverNowMs();
 
         this.pausaIntervencionIniciaAt.set(
-          Number.isNaN(pausaMs) ? this.serverNowMs() : pausaMs
+          Number.isNaN(pausaMs) ? this.serverNowMs() : pausaMs,
         );
       } else {
         this.pausaIntervencionIniciaAt.set(null);
@@ -1002,7 +1064,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   private obtenerPausaAcumuladaGuardada(id: number): number {
-    const valor = Number(sessionStorage.getItem(this.obtenerClavePausaAcumulada(id)) || 0);
+    const valor = Number(
+      sessionStorage.getItem(this.obtenerClavePausaAcumulada(id)) || 0,
+    );
     return Number.isFinite(valor) && valor > 0 ? valor : 0;
   }
 
@@ -1034,7 +1098,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   private reiniciarPausaIntervencion(id?: number): void {
-    const actualId = Number(id || this.intervencionActual()?.id || this.intervencionPausadaId || 0);
+    const actualId = Number(
+      id || this.intervencionActual()?.id || this.intervencionPausadaId || 0,
+    );
     if (actualId) {
       sessionStorage.removeItem(this.obtenerClavePausaAcumulada(actualId));
     }
@@ -1050,7 +1116,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     try {
       const res: any = await this.api.put(`/intervenciones/${siguiente.id}`, {
-        status: 'preparando',
+        status: "preparando",
       });
 
       this.sincronizarHoraServidor(this.obtenerServerNow(res));
@@ -1065,15 +1131,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
           ? new Date(preparando.preparacion_inicia_at).getTime()
           : NaN;
 
-        this.preparacionIniciaAt.set(
-          Number.isNaN(prepMs) ? null : prepMs
-        );
+        this.preparacionIniciaAt.set(Number.isNaN(prepMs) ? null : prepMs);
       }
 
       await this.cargarIntervenciones();
       await this.cargarHistorial();
     } catch (error) {
-      console.error('Error preparando intervención:', error);
+      console.error("Error preparando intervención:", error);
     } finally {
       this.iniciandoAutomatico = false;
     }
@@ -1087,7 +1151,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     try {
       const res: any = await this.api.put(`/intervenciones/${item.id}`, {
-        status: 'interviniendo',
+        status: "interviniendo",
       });
 
       this.sincronizarHoraServidor(this.obtenerServerNow(res));
@@ -1098,7 +1162,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       await this.cargarIntervenciones();
       await this.cargarHistorial();
     } catch (error) {
-      console.error('Error iniciando intervención:', error);
+      console.error("Error iniciando intervención:", error);
 
       this.limpiarPreparacion();
     } finally {
@@ -1140,12 +1204,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     try {
       const res: any = await this.api.put(`/intervenciones/${actual.id}`, {
-        status: 'fin intervencion',
+        status: "fin intervencion",
       });
 
       this.sincronizarHoraServidor(this.obtenerServerNow(res));
 
-      this.agregarHistorialLocal('Intervención finalizada', nombre);
+      this.agregarHistorialLocal("Intervención finalizada", nombre);
 
       this.intervencionActual.set(null);
       this.limpiarPausaIntervencion();
@@ -1153,7 +1217,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       await this.cargarIntervenciones();
       await this.cargarHistorial();
     } catch (error) {
-      console.error('Error finalizando intervención automáticamente:', error);
+      console.error("Error finalizando intervención automáticamente:", error);
     } finally {
       this.finalizandoAutomatico = false;
     }
@@ -1171,17 +1235,16 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.preparacionSegundos.set(this.tiempoPreparacionSeg());
   }
 
-
   abrirModalVotacion(): void {
     if (this.esVisualizador()) return;
 
     if (!this.reunionIniciada()) {
-      this.mostrarToast('Primero inicia una reunión.', 'error');
+      this.mostrarToast("Primero inicia una reunión.", "error");
       return;
     }
 
     if (this.votacionActiva()) {
-      this.mostrarToast('Ya hay una votación activa.', 'error');
+      this.mostrarToast("Ya hay una votación activa.", "error");
       return;
     }
 
@@ -1203,22 +1266,27 @@ export class DashboardComponent implements OnInit, OnDestroy {
     try {
       await this.pausarIntervencionPorVotacion();
 
-      const res: any = await this.api.post('/votaciones/iniciar', {
+      const res: any = await this.api.post("/votaciones/iniciar", {
         reunion_id: this.reunion()?.id,
         incluir_invitados: this.incluirInvitadosVotacion(),
       });
 
       const data = this.obtenerPayload(res);
       this.votacion.set(data?.votacion ?? data ?? null);
-      this.resultadosVotacion.set(data?.resultados ?? { si: 0, no: 0, abstencion: 0, total: 0 });
-      this.nombreVotacionGuardar.set('');
+      this.resultadosVotacion.set(
+        data?.resultados ?? { si: 0, no: 0, abstencion: 0, total: 0 },
+      );
+      this.nombreVotacionGuardar.set("");
       this.mostrarModalVotacion.set(false);
 
       await this.cargarVotacion();
-      this.mostrarToast('Votación iniciada. El tiempo de intervención quedó pausado.', 'success');
+      this.mostrarToast(
+        "Votación iniciada. El tiempo de intervención quedó pausado.",
+        "success",
+      );
     } catch (error) {
-      console.error('Error iniciando votación:', error);
-      this.mostrarToast('No se pudo iniciar la votación.', 'error');
+      console.error("Error iniciando votación:", error);
+      this.mostrarToast("No se pudo iniciar la votación.", "error");
     } finally {
       this.iniciandoVotacion.set(false);
     }
@@ -1230,20 +1298,25 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const votacion = this.votacion();
 
     if (!votacion?.id) {
-      this.mostrarToast('No hay votación activa.', 'error');
+      this.mostrarToast("No hay votación activa.", "error");
       return;
     }
 
-    if (!confirm('¿Terminar la votación y mostrar resultados?')) return;
+    if (!confirm("¿Terminar la votación y mostrar resultados?")) return;
 
     this.terminandoVotacion.set(true);
 
     try {
-      const res: any = await this.api.post(`/votaciones/${votacion.id}/terminar`, {});
+      const res: any = await this.api.post(
+        `/votaciones/${votacion.id}/terminar`,
+        {},
+      );
       const data = this.obtenerPayload(res);
 
       this.votacion.set(data?.votacion ?? data ?? null);
-      this.resultadosVotacion.set(data?.resultados ?? { si: 0, no: 0, abstencion: 0, total: 0 });
+      this.resultadosVotacion.set(
+        data?.resultados ?? { si: 0, no: 0, abstencion: 0, total: 0 },
+      );
 
       if (!this.nombreVotacionGuardar().trim()) {
         this.nombreVotacionGuardar.set(`Votación ${this.fechaActual()}`);
@@ -1251,8 +1324,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
       await this.cargarVotacion();
     } catch (error) {
-      console.error('Error terminando votación:', error);
-      this.mostrarToast('No se pudo terminar la votación.', 'error');
+      console.error("Error terminando votación:", error);
+      this.mostrarToast("No se pudo terminar la votación.", "error");
     } finally {
       this.terminandoVotacion.set(false);
       this.cerrarMenuControl();
@@ -1268,25 +1341,36 @@ export class DashboardComponent implements OnInit, OnDestroy {
     if (!votacion?.id) return;
 
     if (!nombre) {
-      this.mostrarToast('Escribe un nombre para guardar la votación.', 'error');
+      this.mostrarToast("Escribe un nombre para guardar la votación.", "error");
       return;
     }
 
     this.guardandoVotacion.set(true);
 
     try {
-      const res: any = await this.api.post(`/votaciones/${votacion.id}/guardar`, {
-        nombre,
-      });
+      const res: any = await this.api.post(
+        `/votaciones/${votacion.id}/guardar`,
+        {
+          nombre,
+        },
+      );
 
       const data = this.obtenerPayload(res);
 
       this.votacion.set(data?.votacion ?? data ?? null);
-      this.resultadosVotacion.set(data?.resultados ?? this.resultadosVotacion());
-      this.mostrarToast('Resultado de votación guardado correctamente.', 'success');
+      this.resultadosVotacion.set(
+        data?.resultados ?? this.resultadosVotacion(),
+      );
+      this.mostrarToast(
+        "Resultado de votación guardado correctamente.",
+        "success",
+      );
     } catch (error) {
-      console.error('Error guardando votación:', error);
-      this.mostrarToast('No se pudo guardar el resultado de la votación.', 'error');
+      console.error("Error guardando votación:", error);
+      this.mostrarToast(
+        "No se pudo guardar el resultado de la votación.",
+        "error",
+      );
     } finally {
       this.guardandoVotacion.set(false);
     }
@@ -1302,16 +1386,18 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
 
     try {
-      const res: any = await this.api.get('/votaciones/activa');
+      const res: any = await this.api.get("/votaciones/activa");
       const data = this.obtenerPayload(res);
 
       const votacion = data?.votacion ?? null;
       this.votacion.set(votacion);
-      this.resultadosVotacion.set(data?.resultados ?? { si: 0, no: 0, abstencion: 0, total: 0 });
+      this.resultadosVotacion.set(
+        data?.resultados ?? { si: 0, no: 0, abstencion: 0, total: 0 },
+      );
       this.sincronizarPausaVotacion(votacion);
       this.configurarVisibilidadVotacionVisualizador(votacion);
     } catch (error) {
-      console.error('Error cargando votación:', error);
+      console.error("Error cargando votación:", error);
       this.votacion.set(null);
       this.resultadosVotacion.set({ si: 0, no: 0, abstencion: 0, total: 0 });
       this.configurarVisibilidadVotacionVisualizador(null);
@@ -1320,12 +1406,19 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   private sincronizarPausaVotacion(votacion: any): void {
-    const activa = String(votacion?.status || '').trim().toLowerCase() === 'activa';
+    const activa =
+      String(votacion?.status || "")
+        .trim()
+        .toLowerCase() === "activa";
 
     if (activa && this.intervencionActual()?.id) {
       if (!this.pausaVotacionIntervencionIniciaAt()) {
-        const inicio = votacion?.iniciada_at ? new Date(votacion.iniciada_at).getTime() : this.serverNowMs();
-        this.pausaVotacionIntervencionIniciaAt.set(Number.isNaN(inicio) ? this.serverNowMs() : inicio);
+        const inicio = votacion?.iniciada_at
+          ? new Date(votacion.iniciada_at).getTime()
+          : this.serverNowMs();
+        this.pausaVotacionIntervencionIniciaAt.set(
+          Number.isNaN(inicio) ? this.serverNowMs() : inicio,
+        );
       }
       return;
     }
@@ -1336,8 +1429,15 @@ export class DashboardComponent implements OnInit, OnDestroy {
   private async pausarIntervencionPorVotacion(): Promise<void> {
     const reunion = this.reunion();
 
-    if (!reunion?.id || !this.intervencionActual()?.id || this.intervencionesPausadas()) {
-      if (this.intervencionActual()?.id && !this.pausaVotacionIntervencionIniciaAt()) {
+    if (
+      !reunion?.id ||
+      !this.intervencionActual()?.id ||
+      this.intervencionesPausadas()
+    ) {
+      if (
+        this.intervencionActual()?.id &&
+        !this.pausaVotacionIntervencionIniciaAt()
+      ) {
         this.pausaVotacionIntervencionIniciaAt.set(this.serverNowMs());
       }
       return;
@@ -1346,7 +1446,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.pausaVotacionIntervencionIniciaAt.set(this.serverNowMs());
 
     try {
-      const res: any = await this.api.post(`/reuniones/${reunion.id}/toggle-pausa-intervenciones`, {});
+      const res: any = await this.api.post(
+        `/reuniones/${reunion.id}/toggle-pausa-intervenciones`,
+        {},
+      );
       this.sincronizarHoraServidor(this.obtenerServerNow(res));
       const reunionActualizada = this.obtenerPayload(res);
       if (reunionActualizada?.id) {
@@ -1354,7 +1457,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
         this.aplicarEstadoPausaDesdeReunion(reunionActualizada);
       }
     } catch (error) {
-      console.error('No se pudo pausar la intervención por votación:', error);
+      console.error("No se pudo pausar la intervención por votación:", error);
     }
   }
 
@@ -1370,21 +1473,23 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
 
     if (!votacion) {
-      this.ultimaVotacionFinalizadaVisualizadorKey = '';
+      this.ultimaVotacionFinalizadaVisualizadorKey = "";
       this.mostrarResultadoVotacionVisualizador.set(true);
       return;
     }
 
-    const status = String(votacion?.status || '').trim().toLowerCase();
+    const status = String(votacion?.status || "")
+      .trim()
+      .toLowerCase();
 
-    if (status === 'activa') {
-      this.ultimaVotacionFinalizadaVisualizadorKey = '';
+    if (status === "activa") {
+      this.ultimaVotacionFinalizadaVisualizadorKey = "";
       this.mostrarResultadoVotacionVisualizador.set(true);
       return;
     }
 
-    if (['finalizada', 'guardada'].includes(status)) {
-      const key = `${votacion?.id || ''}-${status}-${votacion?.finalizada_at || votacion?.updated_at || ''}`;
+    if (["finalizada", "guardada"].includes(status)) {
+      const key = `${votacion?.id || ""}-${status}-${votacion?.finalizada_at || votacion?.updated_at || ""}`;
 
       if (key !== this.ultimaVotacionFinalizadaVisualizadorKey) {
         this.ultimaVotacionFinalizadaVisualizadorKey = key;
@@ -1404,13 +1509,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const reunion = this.reunion();
 
     if (!reunion?.id || !this.reunionIniciada()) {
-      this.mostrarToast('No hay reunión activa.', 'error');
+      this.mostrarToast("No hay reunión activa.", "error");
       return;
     }
 
     if (!this.intervencionesPausadas()) {
       const confirmarPausa = confirm(
-        '¿Estás seguro de que deseas pausar el tiempo de la intervención?'
+        "¿Estás seguro de que deseas pausar el tiempo de la intervención?",
       );
 
       if (!confirmarPausa) {
@@ -1421,7 +1526,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     try {
       const res: any = await this.api.post(
         `/reuniones/${reunion.id}/toggle-pausa-intervenciones`,
-        {}
+        {},
       );
 
       this.sincronizarHoraServidor(this.obtenerServerNow(res));
@@ -1441,8 +1546,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
         }
       }
     } catch (error) {
-      console.error('Error cambiando pausa de intervenciones:', error);
-      this.mostrarToast('No se pudo cambiar el estado de pausa de intervenciones.', 'error');
+      console.error("Error cambiando pausa de intervenciones:", error);
+      this.mostrarToast(
+        "No se pudo cambiar el estado de pausa de intervenciones.",
+        "error",
+      );
     } finally {
       this.cerrarMenuControl();
     }
@@ -1450,7 +1558,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   async manejarPulsoEsp32(): Promise<void> {
     if (this.intervencionesPausadas()) {
-      this.mostrarToast('Las intervenciones están pausadas.', 'error');
+      this.mostrarToast("Las intervenciones están pausadas.", "error");
       return;
     }
 
@@ -1477,18 +1585,21 @@ export class DashboardComponent implements OnInit, OnDestroy {
     if (!participante) return;
 
     try {
-      const res: any = await this.api.put(`/intervenciones/${participante.id}`, {
-        status: 'fin intervencion',
-      });
+      const res: any = await this.api.put(
+        `/intervenciones/${participante.id}`,
+        {
+          status: "fin intervencion",
+        },
+      );
 
       this.sincronizarHoraServidor(this.obtenerServerNow(res));
     } catch (error) {
-      console.error('Error cancelando preparación:', error);
+      console.error("Error cancelando preparación:", error);
     }
 
     this.agregarHistorialLocal(
-      'Intervención cancelada',
-      this.nombreParticipante(participante)
+      "Intervención cancelada",
+      this.nombreParticipante(participante),
     );
 
     this.limpiarPreparacion();
@@ -1507,12 +1618,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     try {
       const res: any = await this.api.put(`/intervenciones/${actual.id}`, {
-        status: 'fin intervencion',
+        status: "fin intervencion",
       });
 
       this.sincronizarHoraServidor(this.obtenerServerNow(res));
 
-      this.agregarHistorialLocal('Intervención finalizada', nombre);
+      this.agregarHistorialLocal("Intervención finalizada", nombre);
 
       this.intervencionActual.set(null);
       this.limpiarPausaIntervencion();
@@ -1520,7 +1631,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       await this.cargarIntervenciones();
       await this.cargarHistorial();
     } catch (error) {
-      console.error('Error finalizando intervención:', error);
+      console.error("Error finalizando intervención:", error);
     } finally {
       this.cerrarMenuControl();
     }
@@ -1540,13 +1651,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
 
     try {
-      const histRes: any = await this.api.get('/dashboard/historial-intervenciones');
+      const histRes: any = await this.api.get(
+        "/dashboard/historial-intervenciones",
+      );
 
       const historialItems =
-        histRes?.data?.data?.data ??
-        histRes?.data?.data ??
-        histRes?.data ??
-        [];
+        histRes?.data?.data?.data ?? histRes?.data?.data ?? histRes?.data ?? [];
 
       const lista = Array.isArray(historialItems) ? historialItems : [];
 
@@ -1564,40 +1674,42 @@ export class DashboardComponent implements OnInit, OnDestroy {
         }));
 
       this.historial.set(
-        [...this.historialLocalItems, ...soloIntervenciones]
-          .slice(0, this.LIMITE_HISTORIAL_DASHBOARD)
+        [...this.historialLocalItems, ...soloIntervenciones].slice(
+          0,
+          this.LIMITE_HISTORIAL_DASHBOARD,
+        ),
       );
     } catch {
       this.historial.set(
-        this.historialLocalItems.slice(0, this.LIMITE_HISTORIAL_DASHBOARD)
+        this.historialLocalItems.slice(0, this.LIMITE_HISTORIAL_DASHBOARD),
       );
     }
   }
 
   private esHistorialIntervencionVisible(item: any): boolean {
-    const tabla = String(item?.tabla || '').toLowerCase();
-    const operacion = String(item?.operacion || '').toLowerCase();
+    const tabla = String(item?.tabla || "").toLowerCase();
+    const operacion = String(item?.operacion || "").toLowerCase();
     const dato = JSON.stringify(item?.dato ?? item ?? {}).toLowerCase();
 
     const texto = `${tabla} ${operacion} ${dato}`;
 
     const esIntervencion =
-      tabla === 'intervenciones' ||
-      tabla === 'intervencion' ||
-      tabla.includes('intervencion') ||
-      tabla.includes('intervención');
+      tabla === "intervenciones" ||
+      tabla === "intervencion" ||
+      tabla.includes("intervencion") ||
+      tabla.includes("intervención");
 
     const mencionaIntervencion =
-      texto.includes('intervención') ||
-      texto.includes('intervencion') ||
-      texto.includes('participación') ||
-      texto.includes('participacion') ||
-      texto.includes('micrófono') ||
-      texto.includes('microfono');
+      texto.includes("intervención") ||
+      texto.includes("intervencion") ||
+      texto.includes("participación") ||
+      texto.includes("participacion") ||
+      texto.includes("micrófono") ||
+      texto.includes("microfono");
 
     const esActualizar =
-      operacion === 'actualizar intervención' ||
-      operacion === 'actualizar intervencion';
+      operacion === "actualizar intervención" ||
+      operacion === "actualizar intervencion";
 
     if (this.esVisualizador()) {
       return (esIntervencion || mencionaIntervencion) && !esActualizar;
@@ -1613,22 +1725,22 @@ export class DashboardComponent implements OnInit, OnDestroy {
       id: `local-${Date.now()}`,
       operacion,
       participante_nombre: nombre,
-      tabla: 'intervenciones',
+      tabla: "intervenciones",
       created_at: new Date().toISOString(),
     });
 
     this.historialLocalItems = this.historialLocalItems.slice(
       0,
-      this.LIMITE_HISTORIAL_DASHBOARD
+      this.LIMITE_HISTORIAL_DASHBOARD,
     );
 
     this.historial.set(
-      this.historialLocalItems.slice(0, this.LIMITE_HISTORIAL_DASHBOARD)
+      this.historialLocalItems.slice(0, this.LIMITE_HISTORIAL_DASHBOARD),
     );
   }
 
   private extraerNombreHistorial(item: any): string {
-    if (typeof item?.dato?.participante === 'string') {
+    if (typeof item?.dato?.participante === "string") {
       return item.dato.participante;
     }
 
@@ -1641,7 +1753,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       item?.dato?.participante?.miembro?.nombre ||
       item?.dato?.participante?.invitado?.nombre ||
       item?.dato?.nombre ||
-      'Participante'
+      "Participante"
     );
   }
 
@@ -1653,7 +1765,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     if (!actual) return;
 
     const confirmarReinicio = confirm(
-      '¿Estás seguro de que deseas reiniciar el cronómetro al tiempo asignado?'
+      "¿Estás seguro de que deseas reiniciar el cronómetro al tiempo asignado?",
     );
 
     if (!confirmarReinicio) {
@@ -1664,20 +1776,28 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.reiniciarPausaIntervencion(Number(actual.id));
 
       const res: any = await this.api.put(`/intervenciones/${actual.id}`, {
-        status: 'interviniendo',
+        status: "interviniendo",
         hora_inicio: new Date().toTimeString().slice(0, 8),
       });
 
       this.sincronizarHoraServidor(this.obtenerServerNow(res));
 
       const ahoraVisual = this.serverNowMs();
-      this.inicioVisualIntervencion.set({ id: Number(actual.id), inicioMs: ahoraVisual });
-      sessionStorage.setItem(this.obtenerClaveInicioVisual(Number(actual.id)), String(ahoraVisual));
-      this.pausaIntervencionIniciaAt.set(this.intervencionesPausadas() ? ahoraVisual : null);
+      this.inicioVisualIntervencion.set({
+        id: Number(actual.id),
+        inicioMs: ahoraVisual,
+      });
+      sessionStorage.setItem(
+        this.obtenerClaveInicioVisual(Number(actual.id)),
+        String(ahoraVisual),
+      );
+      this.pausaIntervencionIniciaAt.set(
+        this.intervencionesPausadas() ? ahoraVisual : null,
+      );
 
       await this.cargarIntervenciones();
     } catch (error) {
-      console.error('Error reiniciando cronómetro:', error);
+      console.error("Error reiniciando cronómetro:", error);
     } finally {
       this.cerrarMenuControl();
     }
@@ -1690,7 +1810,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     try {
       if (!reunion?.id) {
-        const res: any = await this.api.get('/reuniones-activa');
+        const res: any = await this.api.get("/reuniones-activa");
 
         this.sincronizarHoraServidor(this.obtenerServerNow(res));
 
@@ -1705,7 +1825,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       }
 
       if (!reunion?.id) {
-        this.mostrarToast('No hay reunión programada para iniciar.', 'error');
+        this.mostrarToast("No hay reunión programada para iniciar.", "error");
         return;
       }
 
@@ -1713,12 +1833,18 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.historial.set([]);
 
       this.mostrarHistorialIntervenciones.set(false);
-      sessionStorage.removeItem('mostrarHistorialDashboard');
+      sessionStorage.removeItem("mostrarHistorialDashboard");
 
       this.historialInicioId = await this.obtenerUltimoHistorialId();
-      sessionStorage.setItem('historialInicioId', String(this.historialInicioId));
+      sessionStorage.setItem(
+        "historialInicioId",
+        String(this.historialInicioId),
+      );
 
-      const res: any = await this.api.post(`/reuniones/${reunion.id}/iniciar`, {});
+      const res: any = await this.api.post(
+        `/reuniones/${reunion.id}/iniciar`,
+        {},
+      );
 
       this.sincronizarHoraServidor(this.obtenerServerNow(res));
 
@@ -1743,7 +1869,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       await this.cargarHistorial();
     } catch (error) {
       console.error(error);
-      this.mostrarToast('No se pudo iniciar la reunión.', 'error');
+      this.mostrarToast("No se pudo iniciar la reunión.", "error");
     } finally {
       this.cerrarMenuControl();
     }
@@ -1755,12 +1881,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const reunion = this.reunion();
 
     if (!reunion?.id) {
-      this.mostrarToast('No hay reunión seleccionada para terminar.', 'error');
+      this.mostrarToast("No hay reunión seleccionada para terminar.", "error");
       return;
     }
 
     const confirmarTermino = confirm(
-      '¿Estás seguro de que deseas terminar la reunión? Esta acción cerrará la sesión activa.'
+      "¿Estás seguro de que deseas terminar la reunión? Esta acción cerrará la sesión activa.",
     );
 
     if (!confirmarTermino) {
@@ -1768,7 +1894,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
 
     try {
-      const res: any = await this.api.post(`/reuniones/${reunion.id}/terminar`, {});
+      const res: any = await this.api.post(
+        `/reuniones/${reunion.id}/terminar`,
+        {},
+      );
 
       this.sincronizarHoraServidor(this.obtenerServerNow(res));
 
@@ -1787,10 +1916,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.historial.set([]);
 
       this.mostrarHistorialIntervenciones.set(false);
-      sessionStorage.removeItem('mostrarHistorialDashboard');
+      sessionStorage.removeItem("mostrarHistorialDashboard");
 
       this.historialInicioId = 0;
-      sessionStorage.removeItem('historialInicioId');
+      sessionStorage.removeItem("historialInicioId");
 
       const reunionActualizada = this.obtenerPayload(res);
 
@@ -1804,12 +1933,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
       }
     } catch (error) {
       console.error(error);
-      this.mostrarToast('No se pudo terminar la reunión.', 'error');
+      this.mostrarToast("No se pudo terminar la reunión.", "error");
     } finally {
       this.cerrarMenuControl();
     }
   }
-
 
   async toggleIntervencionesAutomaticas(): Promise<void> {
     if (this.esVisualizador()) return;
@@ -1817,19 +1945,21 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const reunion = this.reunion();
 
     if (!reunion?.id || !this.reunionIniciada()) {
-      this.mostrarToast('No hay reunión activa.', 'error');
+      this.mostrarToast("No hay reunión activa.", "error");
       return;
     }
 
     if (!this.intervencionesAutomaticas()) {
-      const ok = confirm('¿Activar intervenciones automáticas? El sistema podrá iniciar la siguiente intervención sin confirmación manual.');
+      const ok = confirm(
+        "¿Activar intervenciones automáticas? El sistema podrá iniciar la siguiente intervención sin confirmación manual.",
+      );
       if (!ok) return;
     }
 
     try {
       const res: any = await this.api.post(
         `/reuniones/${reunion.id}/toggle-intervenciones-automaticas`,
-        {}
+        {},
       );
 
       this.sincronizarHoraServidor(this.obtenerServerNow(res));
@@ -1847,8 +1977,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
       await this.cargarIntervenciones();
     } catch (error) {
-      console.error('Error cambiando intervenciones automáticas:', error);
-      this.mostrarToast('No se pudo cambiar el estado de intervenciones automáticas.', 'error');
+      console.error("Error cambiando intervenciones automáticas:", error);
+      this.mostrarToast(
+        "No se pudo cambiar el estado de intervenciones automáticas.",
+        "error",
+      );
     }
   }
 
@@ -1858,17 +1991,17 @@ export class DashboardComponent implements OnInit, OnDestroy {
     if (!item?.id) return;
 
     if (this.intervencionesPausadas()) {
-      this.mostrarToast('Las intervenciones están pausadas.', 'error');
+      this.mostrarToast("Las intervenciones están pausadas.", "error");
       return;
     }
 
     if (this.intervencionActual()) {
-      this.mostrarToast('Ya existe una intervención activa.', 'error');
+      this.mostrarToast("Ya existe una intervención activa.", "error");
       return;
     }
 
     if (this.preparando()) {
-      this.mostrarToast('Ya hay una intervención en preparación.', 'error');
+      this.mostrarToast("Ya hay una intervención en preparación.", "error");
       return;
     }
 
@@ -1876,19 +2009,18 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   toggleHistorialIntervenciones(): void {
-    this.mostrarHistorialIntervenciones.update(valor => !valor);
+    this.mostrarHistorialIntervenciones.update((valor) => !valor);
 
     if (this.mostrarHistorialIntervenciones()) {
-      sessionStorage.setItem('mostrarHistorialDashboard', '1');
+      sessionStorage.setItem("mostrarHistorialDashboard", "1");
       this.cargarHistorial();
       return;
     }
 
-    sessionStorage.removeItem('mostrarHistorialDashboard');
+    sessionStorage.removeItem("mostrarHistorialDashboard");
     this.historialLocalItems = [];
     this.historial.set([]);
   }
-
 
   abrirModalTiempos(): void {
     if (this.esVisualizador()) return;
@@ -1897,7 +2029,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
       espera: this.tiempoEsperaEntreIntervencionesSeg(),
       preparacion: this.tiempoPreparacionSeg(),
       intervencion: this.tiempoIntervencionSeg(),
-      visualizacionVotacion: Math.round(this.tiempoVisualizacionVotacionMs() / 1000),
+      visualizacionVotacion: Math.round(
+        this.tiempoVisualizacionVotacionMs() / 1000,
+      ),
       maximoVotacion: this.tiempoMaximoVotacionActivaSeg(),
     };
 
@@ -1910,11 +2044,36 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   private aplicarConfiguracionTiempos(config: any): void {
-    const espera = this.normalizarEntero(config?.tiempo_espera_entre_intervenciones_seg, 10, 0, 300);
-    const preparacion = this.normalizarEntero(config?.tiempo_preparacion_intervencion_seg, 10, 1, 120);
-    const intervencion = this.normalizarEntero(config?.tiempo_intervencion_seg, 300, 30, 7200);
-    const visualizacion = this.normalizarEntero(config?.tiempo_visualizacion_votacion_seg, 7, 1, 120);
-    const maximoVotacion = this.normalizarEntero(config?.tiempo_maximo_votacion_activa_seg, 120, 10, 3600);
+    const espera = this.normalizarEntero(
+      config?.tiempo_espera_entre_intervenciones_seg,
+      10,
+      0,
+      300,
+    );
+    const preparacion = this.normalizarEntero(
+      config?.tiempo_preparacion_intervencion_seg,
+      10,
+      1,
+      120,
+    );
+    const intervencion = this.normalizarEntero(
+      config?.tiempo_intervencion_seg,
+      300,
+      30,
+      7200,
+    );
+    const visualizacion = this.normalizarEntero(
+      config?.tiempo_visualizacion_votacion_seg,
+      7,
+      1,
+      120,
+    );
+    const maximoVotacion = this.normalizarEntero(
+      config?.tiempo_maximo_votacion_activa_seg,
+      120,
+      10,
+      3600,
+    );
 
     this.tiempoEsperaEntreIntervencionesSeg.set(espera);
     this.tiempoPreparacionSeg.set(preparacion);
@@ -1931,23 +2090,31 @@ export class DashboardComponent implements OnInit, OnDestroy {
       maximoVotacion,
     };
 
-    localStorage.setItem('dashboard_configuracion_tiempos', JSON.stringify({
-      tiempo_espera_entre_intervenciones_seg: espera,
-      tiempo_preparacion_intervencion_seg: preparacion,
-      tiempo_intervencion_seg: intervencion,
-      tiempo_visualizacion_votacion_seg: visualizacion,
-      tiempo_maximo_votacion_activa_seg: maximoVotacion,
-    }));
+    localStorage.setItem(
+      "dashboard_configuracion_tiempos",
+      JSON.stringify({
+        tiempo_espera_entre_intervenciones_seg: espera,
+        tiempo_preparacion_intervencion_seg: preparacion,
+        tiempo_intervencion_seg: intervencion,
+        tiempo_visualizacion_votacion_seg: visualizacion,
+        tiempo_maximo_votacion_activa_seg: maximoVotacion,
+      }),
+    );
   }
 
-  private normalizarEntero(valor: any, fallback: number, min: number, max: number): number {
+  private normalizarEntero(
+    valor: any,
+    fallback: number,
+    min: number,
+    max: number,
+  ): number {
     const numero = Number.parseInt(String(valor ?? fallback), 10);
     if (Number.isNaN(numero)) return fallback;
     return Math.min(max, Math.max(min, numero));
   }
 
   async cargarConfiguracionTiempos(): Promise<void> {
-    const local = localStorage.getItem('dashboard_configuracion_tiempos');
+    const local = localStorage.getItem("dashboard_configuracion_tiempos");
     if (local) {
       try {
         this.aplicarConfiguracionTiempos(JSON.parse(local));
@@ -1955,11 +2122,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
 
     try {
-      const res: any = await this.api.get('/configuracion-tiempos');
+      const res: any = await this.api.get("/configuracion-tiempos");
       const data = this.obtenerPayload(res) ?? res?.data ?? res;
       this.aplicarConfiguracionTiempos(data);
     } catch (error) {
-      console.warn('No se pudo cargar configuración de tiempos:', error);
+      console.warn("No se pudo cargar configuración de tiempos:", error);
     }
   }
 
@@ -1967,24 +2134,52 @@ export class DashboardComponent implements OnInit, OnDestroy {
     if (this.esVisualizador()) return;
 
     const payload = {
-      tiempo_espera_entre_intervenciones_seg: this.normalizarEntero(this.tiemposForm.espera, 10, 0, 300),
-      tiempo_preparacion_intervencion_seg: this.normalizarEntero(this.tiemposForm.preparacion, 10, 1, 120),
-      tiempo_intervencion_seg: this.normalizarEntero(this.tiemposForm.intervencion, 300, 30, 7200),
-      tiempo_visualizacion_votacion_seg: this.normalizarEntero(this.tiemposForm.visualizacionVotacion, 7, 1, 120),
-      tiempo_maximo_votacion_activa_seg: this.normalizarEntero(this.tiemposForm.maximoVotacion, 120, 10, 3600),
+      tiempo_espera_entre_intervenciones_seg: this.normalizarEntero(
+        this.tiemposForm.espera,
+        10,
+        0,
+        300,
+      ),
+      tiempo_preparacion_intervencion_seg: this.normalizarEntero(
+        this.tiemposForm.preparacion,
+        10,
+        1,
+        120,
+      ),
+      tiempo_intervencion_seg: this.normalizarEntero(
+        this.tiemposForm.intervencion,
+        300,
+        30,
+        7200,
+      ),
+      tiempo_visualizacion_votacion_seg: this.normalizarEntero(
+        this.tiemposForm.visualizacionVotacion,
+        7,
+        1,
+        120,
+      ),
+      tiempo_maximo_votacion_activa_seg: this.normalizarEntero(
+        this.tiemposForm.maximoVotacion,
+        120,
+        10,
+        3600,
+      ),
     };
 
     this.guardandoTiempos.set(true);
 
     try {
-      const res: any = await this.api.put('/configuracion-tiempos', payload);
+      const res: any = await this.api.put("/configuracion-tiempos", payload);
       this.aplicarConfiguracionTiempos(this.obtenerPayload(res) ?? payload);
-      this.mostrarToast('Configuración de tiempos guardada.', 'success');
+      this.mostrarToast("Configuración de tiempos guardada.", "success");
       this.cerrarModalTiempos();
     } catch (error) {
-      console.error('Error guardando configuración de tiempos:', error);
+      console.error("Error guardando configuración de tiempos:", error);
       this.aplicarConfiguracionTiempos(payload);
-      this.mostrarToast('No se pudo guardar en servidor. Se guardó temporalmente en este navegador.', 'error');
+      this.mostrarToast(
+        "No se pudo guardar en servidor. Se guardó temporalmente en este navegador.",
+        "error",
+      );
     } finally {
       this.guardandoTiempos.set(false);
     }
@@ -2012,8 +2207,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
       return;
     }
 
-    const inicioBackend = actual?.inicio_real_at ? new Date(actual.inicio_real_at).getTime() : NaN;
-    const retraso = Number.isNaN(inicioBackend) ? 0 : Math.max(0, this.serverNowMs() - inicioBackend);
+    const inicioBackend = actual?.inicio_real_at
+      ? new Date(actual.inicio_real_at).getTime()
+      : NaN;
+    const retraso = Number.isNaN(inicioBackend)
+      ? 0
+      : Math.max(0, this.serverNowMs() - inicioBackend);
     const inicioVisual = retraso <= 5000 ? this.serverNowMs() : inicioBackend;
 
     this.inicioVisualIntervencion.set({ id, inicioMs: inicioVisual });
@@ -2028,20 +2227,20 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const now = new Date();
 
     this.horaActual.set(
-      now.toLocaleTimeString('es-MX', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-      })
+      now.toLocaleTimeString("es-MX", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      }),
     );
 
     this.fechaActual.set(
-      now.toLocaleDateString('es-MX', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-      })
+      now.toLocaleDateString("es-MX", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }),
     );
   }
 
@@ -2051,18 +2250,22 @@ export class DashboardComponent implements OnInit, OnDestroy {
       item?.participante?.invitado?.nombre ||
       item?.participante_nombre ||
       item?.nombre ||
-      'Sin participante'
+      "Sin participante"
     );
   }
 
   tipoParticipante(item: any): string {
-    if (item?.participante?.miembro) return 'Miembro del Consejo';
-    if (item?.participante?.invitado) return 'Invitado';
-    return 'Participante';
+    if (item?.participante?.miembro) return "Miembro del Consejo";
+    if (item?.participante?.invitado) return "Invitado";
+    return "Participante";
   }
 
   rfidParticipante(item: any): string {
-    return item?.participante?.miembro?.rfid || item?.participante?.rfid || 'Sin RFID';
+    return (
+      item?.participante?.miembro?.rfid ||
+      item?.participante?.rfid ||
+      "Sin RFID"
+    );
   }
 
   nombreHistorialIntervencion(item: any): string {
@@ -2070,10 +2273,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   pantallaCompleta(): void {
-    this.modoPresentacion.update(v => !v);
+    this.modoPresentacion.update((v) => !v);
 
-    document.body.classList.toggle('modo-presentacion', this.modoPresentacion());
-    window.dispatchEvent(new Event('modo-presentacion-change'));
+    document.body.classList.toggle(
+      "modo-presentacion",
+      this.modoPresentacion(),
+    );
+    window.dispatchEvent(new Event("modo-presentacion-change"));
 
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen();
@@ -2083,9 +2289,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   formatearFecha(fecha: string | null | undefined): string {
-    if (!fecha) return 'Fecha no disponible';
+    if (!fecha) return "Fecha no disponible";
 
-    const partes = fecha.toString().split('T')[0].split('-');
+    const partes = fecha.toString().split("T")[0].split("-");
 
     return partes.length === 3
       ? `${partes[2]}/${partes[1]}/${partes[0]}`
@@ -2093,9 +2299,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   formatearHora(hora: string | null | undefined): string {
-    if (!hora) return 'Sin hora';
+    if (!hora) return "Sin hora";
 
-    const partes = hora.toString().split(':');
+    const partes = hora.toString().split(":");
 
     if (partes.length >= 2) {
       return `${partes[0]}:${partes[1]}`;
@@ -2105,21 +2311,20 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   formatearFechaHora(fecha: string | null | undefined): string {
-    if (!fecha) return 'Sin fecha';
+    if (!fecha) return "Sin fecha";
 
     const date = new Date(fecha);
 
     if (isNaN(date.getTime())) return fecha;
 
-    return date.toLocaleString('es-MX', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
+    return date.toLocaleString("es-MX", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
     });
   }
-
 
   formatearMinutosSegundos(totalSegundos: number): string {
     const total = Math.max(0, Math.floor(Number(totalSegundos) || 0));
@@ -2131,10 +2336,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
 
     if (minutos > 0) {
-      return `${minutos} minuto${minutos === 1 ? '' : 's'}`;
+      return `${minutos} minuto${minutos === 1 ? "" : "s"}`;
     }
 
-    return `${segundos} segundo${segundos === 1 ? '' : 's'}`;
+    return `${segundos} segundo${segundos === 1 ? "" : "s"}`;
   }
 
   formatearDuracion(ms: number): string {
@@ -2144,9 +2349,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const segundos = totalSegundos % 60;
 
     return [
-      horas.toString().padStart(2, '0'),
-      minutos.toString().padStart(2, '0'),
-      segundos.toString().padStart(2, '0'),
-    ].join(':');
+      horas.toString().padStart(2, "0"),
+      minutos.toString().padStart(2, "0"),
+      segundos.toString().padStart(2, "0"),
+    ].join(":");
   }
 }
