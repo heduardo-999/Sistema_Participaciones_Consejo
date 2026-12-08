@@ -85,7 +85,7 @@
             <p
               class="text-[10px] font-black uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300"
             >
-              Votación de la reunión
+              Votación
             </p>
 
             <h2
@@ -137,9 +137,10 @@
           <div
             class="mt-4 rounded-2xl border border-dashed border-indigo-300 bg-indigo-50 p-4 text-center dark:border-indigo-800 dark:bg-indigo-950/20"
           >
-            <p class="text-sm font-black text-indigo-700 dark:text-indigo-300">
-              Esperando votos desde ESP32 virtual. Termina la votación desde el
-              control para mostrar la gráfica final.
+            <p
+              class="text-sm font-black text-indigo-700 dark:text-indigo-300 text-2xl"
+            >
+              Esperando votos.
             </p>
 
             <div class="mt-3 grid gap-3 sm:grid-cols-3">
@@ -183,6 +184,20 @@
               </div>
             </div>
           </div>
+          <button
+            type="button"
+            (click)="terminarVotacion()"
+            [disabled]="terminandoVotacion()"
+            class="border p-2 bg-red-700 dark:bg-red-900 rounded-md mt-4"
+            title="Terminar votación"
+          >
+            <i class="fa-solid fa-chart-pie fa-jello"></i>
+            {{
+              terminandoVotacion()
+                ? "Terminando votación..."
+                : "Terminar votación"
+            }}
+          </button>
         }
 
         @if (!votacionActiva()) {
@@ -991,12 +1006,6 @@
           <div
             class="rounded-2xl border border-rose-200 bg-white p-4 text-center shadow-xl dark:border-rose-500/40 dark:bg-slate-900 sm:p-5"
           >
-            <!-- <p
-              class="text-[10px] font-black uppercase tracking-[0.25em] text-rose-600 dark:text-rose-400 sm:text-xs"
-            >
-              Horario previsto
-            </p> -->
-
             <h1
               class="mt-2 break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl lg:text-4xl"
             >
@@ -1028,30 +1037,37 @@
               <!-- ({{ estadoPrincipal() }}) -->
             </h1>
 
-            <div class="mt-4 grid gap-3 md:grid-cols-3">
+            <section class="mt-4 grid md:grid-cols-3 gap-3">
               <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
                 <p class="text-[10px] font-black uppercase text-slate-500">
                   Horario
                 </p>
-                <p class="mt-1 text-xl font-black sm:text-xl">
+                <p class="mt-1 mb-2 text-xl font-black sm:text-xl">
                   {{ formatearHora(reunion()?.hora_inicio) }} -
                   {{ formatearHora(reunion()?.hora_fin) }}
                 </p>
-                @if (reunionIniciada() && !votacionActiva()) {
-                  <button
-                    type="button"
-                    (click)="abrirModalVotacion()"
-                    class="mt-3 inline-flex rounded-xl bg-indigo-700 px-4 py-2 text-xs font-black text-white shadow transition hover:bg-indigo-800"
+                @if (reunionIniciada()) {
+                  <div
+                    class="rounded-2xl border border-orange-300 bg-orange-50 p-4 text-center shadow-xl dark:border-orange-800 dark:bg-orange-950/20"
                   >
-                    <i class="fa-solid fa-square-poll-vertical mr-2"></i>
-                    Crear votación
-                  </button>
-                } @else {
-                  ...
+                    <p
+                      class="text-[10px] font-black uppercase tracking-[0.25em] text-orange-600 dark:text-orange-400"
+                    >
+                      Duración de la reunión
+                    </p>
+
+                    <h2
+                      class="mt-2 text-4xl font-black text-orange-600 dark:text-orange-400 sm:text-5xl"
+                    >
+                      {{ tiempoReunion() }}
+                    </h2>
+                  </div>
                 }
               </div>
 
-              <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
+              <div
+                class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800 col-span-2"
+              >
                 @if (!reunionIniciada()) {
                   <div
                     class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xl dark:border-slate-800 dark:bg-slate-900"
@@ -1076,344 +1092,283 @@
                   <div
                     class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800"
                   ></div>
-                }
-                @if (reunionIniciada()) {
-                  <div
-                    class="rounded-2xl border border-orange-300 bg-orange-50 p-4 text-center shadow-xl dark:border-orange-800 dark:bg-orange-950/20"
-                  >
-                    <p
-                      class="text-[10px] font-black uppercase tracking-[0.25em] text-orange-600 dark:text-orange-400"
-                    >
-                      Duración de la reunión
-                    </p>
-
-                    <h2
-                      class="mt-2 text-4xl font-black text-orange-600 dark:text-orange-400 sm:text-5xl"
-                    >
-                      {{ tiempoReunion() }}
-                    </h2>
-                  </div>
-                }
-              </div>
-              <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
-                @if (reunionIniciada()) {
-                  <div
-                    class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center dark:border-slate-800 dark:bg-slate-950"
-                  >
-                    <p
-                      class="text-[10px] font-black uppercase tracking-[0.22em] text-rose-600 dark:text-rose-400"
-                    >
-                      Intervención actual
-                    </p>
-
-                    @if (intervencionActual()) {
-                      <h3
-                        class="mt-3 truncate text-2xl font-black text-slate-900 dark:text-white sm:text-3xl"
-                        [title]="nombreParticipante(intervencionActual())"
-                      >
-                        {{ nombreParticipante(intervencionActual()) }}
-                      </h3>
-
-                      <p
-                        class="mt-2 text-sm font-bold text-slate-500 dark:text-slate-300"
-                      >
-                        {{ tipoParticipante(intervencionActual()) }}
-                      </p>
-
-                      <button
-                        type="button"
-                        class="mt-3 rounded-xl bg-red-700 px-4 py-2 text-xs font-black text-white transition hover:bg-red-800 disabled:opacity-40"
-                        (click)="finalizarIntervencion()"
-                        [disabled]="!intervencionActual()"
-                      >
-                        <i class="fa-solid fa-stop mr-2"></i>
-                        Terminar
-                      </button>
-                    } @else {
-                      <h3
-                        class="mt-3 text-xl font-black text-slate-900 dark:text-white sm:text-2xl"
-                      >
-                        Sin intervención activa
-                      </h3>
-
-                      <p
-                        class="mt-2 text-sm font-bold text-slate-500 dark:text-slate-300"
-                      >
-                        {{
-                          esVisualizador()
-                            ? "Esperando intervención del moderador."
-                            : "Selecciona “Iniciar intervención” en la cola."
-                        }}
-                      </p>
-                    }
-                  </div>
-                }
-              </div>
-            </div>
-
-            <div class="mt-3 grid gap-3 md:grid-cols-2">
-              <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800"></div>
-              <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
-                @if (temaActual()) {
-                  <div
-                    class="rounded-2xl border border-purple-300 bg-purple-50 p-4 shadow-xl dark:border-purple-800 dark:bg-purple-950/20"
-                  >
+                } @else {
+                  @if (temaActual()) {
                     <div
-                      class="flex h-full flex-col justify-center text-center lg:text-left"
+                      class="rounded-2xl border border-purple-300 bg-purple-50 p-4 shadow-xl dark:border-purple-800 dark:bg-purple-950/20"
+                    >
+                      <div
+                        class="flex h-full flex-col justify-center text-center lg:text-left"
+                      >
+                        <p
+                          class="text-[10px] font-black uppercase tracking-[0.25em] text-purple-700 dark:text-purple-300"
+                        >
+                          Tema actual
+                        </p>
+
+                        <h2
+                          class="mt-2 break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl"
+                        >
+                          {{ temaActual()?.titulo }}
+                        </h2>
+
+                        @if (temaActual()?.descripcion) {
+                          <p
+                            class="mt-2 break-words text-sm font-semibold text-slate-600 dark:text-slate-300"
+                          >
+                            {{ temaActual()?.descripcion }}
+                          </p>
+                        }
+
+                        <div
+                          class="mt-3 flex flex-wrap gap-2 text-xs font-black"
+                        >
+                          <button
+                            type="button"
+                            (click)="abrirModalVotacion()"
+                            class="rounded-xl bg-indigo-700 px-4 py-2 text-white transition hover:bg-indigo-800 disabled:opacity-40"
+                            [disabled]="votacionActiva()"
+                          >
+                            <i class="fa-solid fa-chart-pie mr-2"></i>
+                            Votación
+                          </button>
+
+                          <button
+                            type="button"
+                            (click)="completarTemaActual()"
+                            [disabled]="completandoTemaActual()"
+                            class="rounded-xl bg-purple-700 px-4 py-2 text-white transition hover:bg-purple-800 disabled:opacity-40"
+                          >
+                            <i class="fa-solid fa-check mr-2"></i>
+                            Completar tema
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  } @else {
+                    <div
+                      class="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-xl dark:border-slate-800 dark:bg-slate-900"
                     >
                       <p
-                        class="text-[10px] font-black uppercase tracking-[0.25em] text-purple-700 dark:text-purple-300"
+                        class="text-[10px] font-black uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400"
                       >
                         Tema actual
                       </p>
 
                       <h2
-                        class="mt-2 break-words text-2xl font-black text-slate-900 dark:text-white sm:text-3xl"
+                        class="mt-2 text-xl font-black text-slate-900 dark:text-white sm:text-2xl"
                       >
-                        {{ temaActual()?.titulo }}
+                        No hay temas pendientes para esta reunión.
                       </h2>
 
-                      @if (temaActual()?.descripcion) {
-                        <p
-                          class="mt-2 break-words text-sm font-semibold text-slate-600 dark:text-slate-300"
-                        >
-                          {{ temaActual()?.descripcion }}
-                        </p>
-                      }
-
-                      <div class="mt-3 flex flex-wrap gap-2 text-xs font-black">
-                        <button
-                          type="button"
-                          (click)="abrirModalVotacion()"
-                          class="rounded-xl bg-indigo-700 px-4 py-2 text-white transition hover:bg-indigo-800 disabled:opacity-40"
-                          [disabled]="votacionActiva()"
-                        >
-                          <i class="fa-solid fa-square-poll-vertical mr-2"></i>
-                          Votación
-                        </button>
-
-                        <button
-                          type="button"
-                          (click)="completarTemaActual()"
-                          [disabled]="completandoTemaActual()"
-                          class="rounded-xl bg-purple-700 px-4 py-2 text-white transition hover:bg-purple-800 disabled:opacity-40"
-                        >
-                          <i class="fa-solid fa-check mr-2"></i>
-                          Completar tema
-                        </button>
-                      </div>
+                      <p
+                        class="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm"
+                      >
+                        Puedes capturar temas desde la interfaz de Reuniones.
+                      </p>
                     </div>
-                  </div>
-                } @else {
-                  <div
-                    class="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-xl dark:border-slate-800 dark:bg-slate-900"
-                  >
-                    <p
-                      class="text-[10px] font-black uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400"
-                    >
-                      Tema actual
-                    </p>
-
-                    <h2
-                      class="mt-2 text-xl font-black text-slate-900 dark:text-white sm:text-2xl"
-                    >
-                      No hay temas pendientes para esta reunión.
-                    </h2>
-
-                    <p
-                      class="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm"
-                    >
-                      Puedes capturar temas desde la interfaz de Reuniones.
-                    </p>
-                  </div>
-                }
-              </div>
-            </div>
-          </div>
-        }
-
-        @if (reunionIniciada()) {
-          <div
-            class="rounded-2xl border border-orange-200 bg-white p-4 shadow-xl dark:border-orange-900/40 dark:bg-slate-900/80"
-          >
-            <div
-              class="grid items-center gap-4 lg:grid-cols-[minmax(260px,0.65fr)_minmax(0,1fr)]"
-            >
-              <div
-                class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center dark:border-slate-800 dark:bg-slate-950"
-              >
-                <p
-                  class="text-[10px] font-black uppercase tracking-[0.22em] text-rose-600 dark:text-rose-400"
-                >
-                  Intervención actual
-                </p>
-
-                @if (intervencionActual()) {
-                  <h3
-                    class="mt-3 truncate text-2xl font-black text-slate-900 dark:text-white sm:text-3xl"
-                    [title]="nombreParticipante(intervencionActual())"
-                  >
-                    {{ nombreParticipante(intervencionActual()) }}
-                  </h3>
-
-                  <p
-                    class="mt-2 text-sm font-bold text-slate-500 dark:text-slate-300"
-                  >
-                    {{ tipoParticipante(intervencionActual()) }}
-                  </p>
-
-                  <button
-                    type="button"
-                    class="mt-3 rounded-xl bg-red-700 px-4 py-2 text-xs font-black text-white transition hover:bg-red-800 disabled:opacity-40"
-                    (click)="finalizarIntervencion()"
-                    [disabled]="!intervencionActual()"
-                  >
-                    <i class="fa-solid fa-stop mr-2"></i>
-                    Terminar
-                  </button>
-                } @else {
-                  <h3
-                    class="mt-3 text-xl font-black text-slate-900 dark:text-white sm:text-2xl"
-                  >
-                    Sin intervención activa
-                  </h3>
-
-                  <p
-                    class="mt-2 text-sm font-bold text-slate-500 dark:text-slate-300"
-                  >
-                    {{
-                      esVisualizador()
-                        ? "Esperando intervención del moderador."
-                        : "Selecciona “Iniciar intervención” en la cola."
-                    }}
-                  </p>
-                }
-              </div>
-
-              <div class="text-center">
-                @if (estadoCronometroTexto()) {
-                  <span
-                    class="mb-2 inline-flex rounded-full px-4 py-1 text-xs font-black uppercase tracking-wider"
-                    [class.bg-blue-100]="estadoTiempo() === 'azul'"
-                    [class.text-blue-700]="estadoTiempo() === 'azul'"
-                    [class.bg-red-100]="
-                      estadoTiempo() === 'rojo' && segundos() < 0
-                    "
-                    [class.text-red-700]="
-                      estadoTiempo() === 'rojo' && segundos() < 0
-                    "
-                    [class.bg-yellow-100]="
-                      estadoTiempo() === 'amarillo' ||
-                      (estadoTiempo() === 'rojo' && segundos() >= 0)
-                    "
-                    [class.text-yellow-700]="
-                      estadoTiempo() === 'amarillo' ||
-                      (estadoTiempo() === 'rojo' && segundos() >= 0)
-                    "
-                  >
-                    {{ estadoCronometroTexto() }}
-                  </span>
-                }
-
-                <div
-                  class="text-[clamp(4rem,15vw,9rem)] font-black leading-none tabular-nums"
-                  [class.text-green-500]="estadoTiempo() === 'verde'"
-                  [class.text-yellow-500]="estadoTiempo() === 'amarillo'"
-                  [class.text-red-500]="estadoTiempo() === 'rojo'"
-                  [class.text-blue-500]="estadoTiempo() === 'azul'"
-                  [class.animate-pulse]="
-                    segundos() <= 60 &&
-                    segundos() >= 0 &&
-                    estadoTiempo() !== 'azul'
-                  "
-                >
-                  {{ tiempo() }}
-                </div>
-
-                <p
-                  class="mt-1 text-xl font-black text-slate-800 dark:text-slate-100 sm:text-2xl"
-                >
-                  Tiempo asignado: {{ tiempoAsignadoTexto() }}
-                </p>
-
-                <p
-                  class="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm"
-                >
-                  Cronómetro sincronizado con el inicio real de la intervención.
-                </p>
-
-                @if (!esVisualizador()) {
-                  <div class="mt-4 flex flex-wrap justify-center gap-2">
+                  }
+                  <!-- Para votación libre -->
+                  <!-- @if (reunionIniciada() && !votacionActiva()) {
                     <button
                       type="button"
-                      (click)="togglePausaIntervenciones()"
-                      class="rounded-xl px-4 py-2 text-xs font-black text-white transition hover:brightness-110"
-                      [class.bg-orange-600]="!intervencionesPausadas()"
-                      [class.bg-green-700]="intervencionesPausadas()"
+                      (click)="abrirModalVotacion()"
+                      class="mt-3 inline-flex rounded-xl bg-indigo-700 px-4 py-2 text-xs font-black text-white shadow transition hover:bg-indigo-800"
                     >
-                      <i
-                        class="fa-solid"
-                        [class.fa-pause]="!intervencionesPausadas()"
-                        [class.fa-play]="intervencionesPausadas()"
-                      ></i>
-                      <span class="ml-2">{{
-                        intervencionesPausadas() ? "Reanudar" : "Pausar"
-                      }}</span>
+                      <i class="fa-solid fa-chart-pie mr-2"></i>
+                      Crear votación
                     </button>
-                  </div>
+                  } @else {
+                    ...
+                  } -->
                 }
+              </div>
+              <!-- <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">vacio</div> -->
+            </section>
+
+            <div class="mt-3 grid gap-3 md:grid-cols-2">
+              <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
+                @if (reunionIniciada()) {
+                  @if (intervencionesPausadas()) {
+                    <div
+                      class="rounded-2xl border border-orange-300 bg-orange-50 p-4 text-center shadow-xl dark:border-orange-800 dark:bg-orange-950/20"
+                    >
+                      <p
+                        class="text-xs font-black uppercase tracking-[0.22em] text-orange-600 dark:text-orange-300"
+                      >
+                        Intervenciones pausadas
+                      </p>
+
+                      <h3
+                        class="mt-2 text-xl font-black text-slate-900 dark:text-white sm:text-2xl"
+                      >
+                        La reunión sigue activa, pero no se iniciarán nuevas
+                        intervenciones.
+                      </h3>
+                    </div>
+                  }
+
+                  @if (preparando() && participantePreparando()) {
+                    <div
+                      class="rounded-2xl border border-yellow-400 bg-yellow-50 p-4 text-center shadow-xl shadow-yellow-200/40 dark:bg-yellow-950/30 dark:shadow-yellow-950/20"
+                    >
+                      <p
+                        class="text-xs font-black uppercase tracking-[0.22em] text-yellow-600 dark:text-yellow-300"
+                      >
+                        Preparate para intervenir
+                        <!-- Prepararse para intervenir -->
+                      </p>
+
+                      <h2
+                        class="mt-2 break-words text-3xl font-black text-slate-900 dark:text-white sm:text-4xl"
+                      >
+                        {{ nombreParticipante(participantePreparando()) }}
+                      </h2>
+
+                      <div
+                        class="mx-auto mt-4 grid h-24 w-24 place-items-center rounded-full border-8 border-yellow-400 text-5xl font-black text-yellow-600 animate-pulse dark:text-yellow-300"
+                      >
+                        {{ segundosPreparacion() }}
+                      </div>
+
+                      <p
+                        class="mt-4 text-base font-bold text-slate-800 dark:text-slate-100"
+                      >
+                        Tu intervención comenzará en unos segundos.
+                      </p>
+                    </div>
+                  } @else {
+                    <div
+                      class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center dark:border-slate-800 dark:bg-slate-950"
+                    >
+                      <p
+                        class="text-[10px] font-black uppercase tracking-[0.22em] text-rose-600 dark:text-rose-400"
+                      >
+                        Intervención actual
+                      </p>
+
+                      @if (intervencionActual()) {
+                        <h3
+                          class="mt-3 truncate text-2xl font-black text-slate-900 dark:text-white sm:text-3xl"
+                          [title]="nombreParticipante(intervencionActual())"
+                        >
+                          {{ nombreParticipante(intervencionActual()) }}
+                        </h3>
+
+                        <p
+                          class="mt-2 text-sm font-bold text-slate-500 dark:text-slate-300"
+                        >
+                          {{ tipoParticipante(intervencionActual()) }}
+                        </p>
+
+                        <button
+                          type="button"
+                          class="mt-3 rounded-xl bg-red-700 px-4 py-2 text-xs font-black text-white transition hover:bg-red-800 disabled:opacity-40"
+                          (click)="finalizarIntervencion()"
+                          [disabled]="!intervencionActual()"
+                        >
+                          <i class="fa-solid fa-stop mr-2"></i>
+                          Terminar
+                        </button>
+                      } @else {
+                        <h3
+                          class="mt-3 text-xl font-black text-slate-900 dark:text-white sm:text-2xl"
+                        >
+                          Sin intervención activa
+                        </h3>
+
+                        <p
+                          class="mt-2 text-sm font-bold text-slate-500 dark:text-slate-300"
+                        >
+                          {{
+                            esVisualizador()
+                              ? "Esperando intervención del moderador."
+                              : "Selecciona “Iniciar intervención” en la cola."
+                          }}
+                        </p>
+                      }
+                    </div>
+                  }
+                }
+              </div>
+              <div class="rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
+                <div class="text-center">
+                  @if (estadoCronometroTexto()) {
+                    <span
+                      class="mb-2 inline-flex rounded-full px-4 py-1 text-xs font-black uppercase tracking-wider"
+                      [class.bg-blue-100]="estadoTiempo() === 'azul'"
+                      [class.text-blue-700]="estadoTiempo() === 'azul'"
+                      [class.bg-red-100]="
+                        estadoTiempo() === 'rojo' && segundos() < 0
+                      "
+                      [class.text-red-700]="
+                        estadoTiempo() === 'rojo' && segundos() < 0
+                      "
+                      [class.bg-yellow-100]="
+                        estadoTiempo() === 'amarillo' ||
+                        (estadoTiempo() === 'rojo' && segundos() >= 0)
+                      "
+                      [class.text-yellow-700]="
+                        estadoTiempo() === 'amarillo' ||
+                        (estadoTiempo() === 'rojo' && segundos() >= 0)
+                      "
+                    >
+                      {{ estadoCronometroTexto() }}
+                    </span>
+                  }
+
+                  <div
+                    class="text-[clamp(2rem,8vw,5rem)] font-black leading-none tabular-nums"
+                    [class.text-green-500]="estadoTiempo() === 'verde'"
+                    [class.text-yellow-500]="estadoTiempo() === 'amarillo'"
+                    [class.text-red-500]="estadoTiempo() === 'rojo'"
+                    [class.text-blue-500]="estadoTiempo() === 'azul'"
+                    [class.animate-pulse]="
+                      segundos() <= 60 &&
+                      segundos() >= 0 &&
+                      estadoTiempo() !== 'azul'
+                    "
+                  >
+                    {{ tiempo() }}
+                  </div>
+
+                  <p
+                    class="mt-1 text-xl font-black text-slate-800 dark:text-slate-100 sm:text-2xl"
+                  >
+                    Tiempo asignado: {{ tiempoAsignadoTexto() }}
+                  </p>
+
+                  <p
+                    class="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm"
+                  >
+                    Cronómetro sincronizado con el inicio real de la
+                    intervención.
+                  </p>
+
+                  @if (!esVisualizador()) {
+                    <div class="mt-4 flex flex-wrap justify-center gap-2">
+                      <button
+                        type="button"
+                        (click)="togglePausaIntervenciones()"
+                        class="rounded-xl px-4 py-2 text-xs font-black text-white transition hover:brightness-110"
+                        [class.bg-orange-600]="!intervencionesPausadas()"
+                        [class.bg-green-700]="intervencionesPausadas()"
+                      >
+                        <i
+                          class="fa-solid"
+                          [class.fa-pause]="!intervencionesPausadas()"
+                          [class.fa-play]="intervencionesPausadas()"
+                        ></i>
+                        <span class="ml-2">{{
+                          intervencionesPausadas() ? "Reanudar" : "Pausar"
+                        }}</span>
+                      </button>
+                    </div>
+                  }
+                </div>
               </div>
             </div>
           </div>
-
-          @if (intervencionesPausadas()) {
-            <div
-              class="rounded-2xl border border-orange-300 bg-orange-50 p-4 text-center shadow-xl dark:border-orange-800 dark:bg-orange-950/20"
-            >
-              <p
-                class="text-xs font-black uppercase tracking-[0.22em] text-orange-600 dark:text-orange-300"
-              >
-                Intervenciones pausadas
-              </p>
-
-              <h3
-                class="mt-2 text-xl font-black text-slate-900 dark:text-white sm:text-2xl"
-              >
-                La reunión sigue activa, pero no se iniciarán nuevas
-                intervenciones.
-              </h3>
-            </div>
-          }
-
-          @if (preparando() && participantePreparando()) {
-            <div
-              class="rounded-2xl border border-yellow-400 bg-yellow-50 p-4 text-center shadow-xl shadow-yellow-200/40 dark:bg-yellow-950/30 dark:shadow-yellow-950/20"
-            >
-              <p
-                class="text-xs font-black uppercase tracking-[0.22em] text-yellow-600 dark:text-yellow-300"
-              >
-                Prepararse para intervenir
-              </p>
-
-              <h2
-                class="mt-2 break-words text-3xl font-black text-slate-900 dark:text-white sm:text-4xl"
-              >
-                {{ nombreParticipante(participantePreparando()) }}
-              </h2>
-
-              <div
-                class="mx-auto mt-4 grid h-24 w-24 place-items-center rounded-full border-8 border-yellow-400 text-5xl font-black text-yellow-600 animate-pulse dark:text-yellow-300"
-              >
-                {{ segundosPreparacion() }}
-              </div>
-
-              <p
-                class="mt-4 text-base font-bold text-slate-800 dark:text-slate-100"
-              >
-                Tu intervención comenzará en unos segundos.
-              </p>
-            </div>
-          }
         }
       </main>
 
@@ -1808,7 +1763,7 @@
   </div>
 
   @if (!esVisualizador()) {
-    <div class="fixed bottom-5 right-5 z-50 sm:bottom-6 sm:right-6">
+    <!-- <div class="fixed bottom-5 right-5 z-50 sm:bottom-6 sm:right-6">
       <button
         type="button"
         (click)="toggleMenuControl()"
@@ -1838,7 +1793,7 @@
           Control
         </span>
       </button>
-    </div>
+    </div> -->
 
     @if (menuControlAbierto()) {
       <div
@@ -1847,147 +1802,146 @@
       ></div>
     }
 
-    @if (menuControlAbierto()) {
+    <!-- @if (menuControlAbierto()) { -->
+    <div class="fixed bottom-4 z-[60] mx-auto w-24 right-6">
       <div
-        class="fixed inset-x-3 bottom-28 z-[60] mx-auto w-auto max-w-md sm:inset-x-auto sm:right-6 sm:w-[390px]"
+        class="w-14 p-2 relative overflow-hidden rounded-md border border-cyan-700/50 bg-cyan-100/80 dark:bg-cyan-950/80 text-white shadow-[0_25px_70px_rgba(0,0,0,0.65)]"
       >
-        <div
-          class="relative overflow-hidden rounded-[2rem] border border-slate-700/80 bg-slate-950 p-4 text-white shadow-[0_25px_70px_rgba(0,0,0,0.65)]"
-        >
-          <div
-            class="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-rose-400 to-transparent"
-          ></div>
+        <!-- <div
+          class="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-rose-400 to-transparent"
+        ></div> -->
 
-          <div class="mb-4 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <p
-                class="text-[10px] font-black uppercase tracking-[0.25em] text-rose-400"
+        <!-- <div class="mb-4 flex items-center justify-between gap-3"> -->
+        <!-- <div class="min-w-0">
+            <p
+              class="text-[10px] font-black uppercase tracking-[0.25em] text-rose-400"
+            >
+              Control de reunión
+            </p>
+
+            <h3 class="mt-1 truncate text-lg font-black text-white">
+              {{ reunionIniciada() ? "Menú en sesión" : "Menú de espera" }}
+            </h3>
+          </div> -->
+        <!-- 
+          <button
+            type="button"
+            (click)="cerrarMenuControl()"
+            class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-slate-800 text-slate-200 transition hover:bg-slate-700"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button> -->
+        <!-- </div> -->
+
+        <div class="grid gap-3">
+          @if (!reunionIniciada()) {
+            <button
+              type="button"
+              (click)="iniciarReunion()"
+              class="border p-2 bg-green-700 dark:bg-green-700 rounded-md transition hover:bg-slate-700"
+              title="Iniciar reunión"
+            >
+              <i class="fa-solid fa-play"></i>
+              <!-- Iniciar reunión -->
+            </button>
+          }
+
+          @if (reunionIniciada()) {
+            @if (!votacionActiva()) {
+              <button
+                role="button"
+                (click)="abrirModalVotacion()"
+                class="border p-2 bg-purple-700 dark:bg-purple-900 rounded-md transition hover:bg-slate-700"
+                title="Iniciar votación"
               >
-                Control de reunión
-              </p>
+                <i class="fa-solid fa-chart-pie"></i>
+                <!-- Votación -->
+              </button>
+            } @else {
+              <button
+                type="button"
+                (click)="terminarVotacion()"
+                [disabled]="terminandoVotacion()"
+                class="border p-2 bg-red-700 dark:bg-red-900 rounded-md transition hover:bg-slate-700"
+                title="Terminar votación"
+              >
+                <i class="fa-solid fa-chart-pie fa-jello"></i>
+              </button>
+            }
 
-              <h3 class="mt-1 truncate text-lg font-black text-white">
-                {{ reunionIniciada() ? "Menú en sesión" : "Menú de espera" }}
-              </h3>
-            </div>
+            @if (temaActual()) {
+              <!-- <button
+                type="button"
+                (click)="completarTemaActual()"
+                [disabled]="completandoTemaActual()"
+                class="rounded-2xl bg-purple-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-purple-800 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <i class="fa-solid fa-list-check mr-2"></i>
+                {{
+                  completandoTemaActual()
+                    ? "Completando tema..."
+                    : "Completar tema actual"
+                }}
+              </button> -->
+            }
 
             <button
               type="button"
-              (click)="cerrarMenuControl()"
-              class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-slate-800 text-slate-200 transition hover:bg-slate-700"
+              (click)="toggleIntervencionesAutomaticas()"
+              class="border p-2 rounded-md"
+              [class.bg-green-700]="intervencionesAutomaticas()"
+              [class.bg-slate-800]="!intervencionesAutomaticas()"
+              title="Intervenciones automáticas"
             >
-              <i class="fa-solid fa-xmark"></i>
+              <i
+                class="fa-solid"
+                [class.fa-toggle-on]="intervencionesAutomaticas()"
+                [class.fa-toggle-off]="!intervencionesAutomaticas()"
+              ></i>
+
+              <!-- <span class="ml-2">
+                {{
+                  intervencionesAutomaticas()
+                    ? "Automáticas activas"
+                    : "Automáticas inactivas"
+                }}
+              </span> -->
             </button>
-          </div>
 
-          <div class="grid gap-3">
-            @if (!reunionIniciada()) {
-              <button
-                type="button"
-                (click)="iniciarReunion()"
-                class="rounded-2xl bg-green-600 px-4 py-4 text-sm font-black text-white shadow-lg shadow-green-950/30 transition hover:-translate-y-0.5 hover:bg-green-700"
-              >
-                <i class="fa-solid fa-play mr-2"></i>
-                Iniciar reunión
-              </button>
-            }
-
-            @if (reunionIniciada()) {
-              @if (!votacionActiva()) {
-                <button
-                  type="button"
-                  (click)="abrirModalVotacion()"
-                  class="rounded-2xl bg-indigo-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-indigo-800"
-                >
-                  <i class="fa-solid fa-square-poll-vertical mr-2"></i>
-                  Votación
-                </button>
-              } @else {
-                <button
-                  type="button"
-                  (click)="terminarVotacion()"
-                  [disabled]="terminandoVotacion()"
-                  class="rounded-2xl bg-red-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <i class="fa-solid fa-chart-pie mr-2"></i>
-                  {{
-                    terminandoVotacion()
-                      ? "Terminando votación..."
-                      : "Terminar voto"
-                  }}
-                </button>
-              }
-
-              @if (temaActual()) {
-                <button
-                  type="button"
-                  (click)="completarTemaActual()"
-                  [disabled]="completandoTemaActual()"
-                  class="rounded-2xl bg-purple-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-purple-800 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <i class="fa-solid fa-list-check mr-2"></i>
-                  {{
-                    completandoTemaActual()
-                      ? "Completando tema..."
-                      : "Completar tema actual"
-                  }}
-                </button>
-              }
-
-              <button
-                type="button"
-                (click)="toggleIntervencionesAutomaticas()"
-                class="rounded-2xl px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:brightness-110"
-                [class.bg-green-700]="intervencionesAutomaticas()"
-                [class.bg-slate-800]="!intervencionesAutomaticas()"
-              >
-                <i
-                  class="fa-solid"
-                  [class.fa-toggle-on]="intervencionesAutomaticas()"
-                  [class.fa-toggle-off]="!intervencionesAutomaticas()"
-                ></i>
-
-                <span class="ml-2">
-                  {{
-                    intervencionesAutomaticas()
-                      ? "Automáticas activas"
-                      : "Automáticas inactivas"
-                  }}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                (click)="abrirModalTiempos()"
-                class="rounded-2xl bg-blue-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-blue-800"
-              >
-                <i class="fa-solid fa-clock mr-2"></i>
-                Tiempos
-              </button>
-
-              <button
-                type="button"
-                (click)="terminarReunion()"
-                class="rounded-2xl bg-orange-700 px-4 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-orange-800"
-              >
-                <i class="fa-solid fa-square mr-2"></i>
-                Terminar reunión
-              </button>
-            }
-
-            <a
-              routerLink="/reuniones"
-              (click)="cerrarMenuControl()"
-              class="rounded-2xl bg-slate-700 px-4 py-4 text-center text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-slate-600"
+            <button
+              type="button"
+              (click)="abrirModalTiempos()"
+              class="border p-2 bg-slate-600 dark:bg-slate-700 rounded-md"
+              title="Configuración de Tiempos"
             >
-              <i class="fa-solid fa-calendar-days mr-2"></i>
-              Ir a reuniones
-            </a>
-          </div>
+              <i class="fa-solid fa-gear"></i>
+              <!-- Tiempos -->
+            </button>
+
+            <button
+              type="button"
+              (click)="terminarReunion()"
+              class="border p-2 bg-red-600 dark:bg-red-700 rounded-md"
+              title="Terminar reunión"
+            >
+              <i class="fa-solid fa-square"></i>
+              <!-- Terminar reunión -->
+            </button>
+          }
+
+          <!-- <a
+            routerLink="/reuniones"
+            (click)="cerrarMenuControl()"
+            class="rounded-2xl bg-slate-700 px-4 py-4 text-center text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-slate-600"
+          >
+            <i class="fa-solid fa-calendar-days mr-2"></i>
+            Ir a reuniones
+          </a> -->
         </div>
       </div>
-    }
+    </div>
   }
+  <!-- } -->
 
   @if (toast()) {
     <div

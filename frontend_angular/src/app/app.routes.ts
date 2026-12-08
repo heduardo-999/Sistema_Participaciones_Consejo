@@ -39,7 +39,7 @@ export const routes: Routes = [
   },
 
   {
-    path: "acceso-rezagados",
+    path: "consejo/acceso-rezagados",
     component: AccesoLugarComponent,
   },
 

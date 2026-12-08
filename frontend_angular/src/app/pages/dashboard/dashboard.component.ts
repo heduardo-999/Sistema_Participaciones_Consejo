@@ -51,15 +51,15 @@ export class DashboardComponent implements OnInit, OnDestroy {
     mensaje: string;
   } | null>(null);
   tiempoVisualizacionVotacionMs = signal(7000);
-  tiempoEsperaEntreIntervencionesSeg = signal(10);
-  tiempoPreparacionSeg = signal(10);
+  tiempoEsperaEntreIntervencionesSeg = signal(3);
+  tiempoPreparacionSeg = signal(3);
   tiempoIntervencionSeg = signal(300);
   tiempoMaximoVotacionActivaSeg = signal(120);
   guardandoTiempos = signal(false);
   mostrarModalTiempos = signal(false);
   tiemposForm = {
-    espera: 10,
-    preparacion: 10,
+    espera: 3,
+    preparacion: 3,
     intervencion: 300,
     visualizacionVotacion: 7,
     maximoVotacion: 120,
@@ -73,7 +73,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   loadingTemaActual = signal(false);
   completandoTemaActual = signal(false);
 
-  preparacionSegundos = signal(10);
+  preparacionSegundos = signal(3);
   preparacionIniciaAt = signal<number | null>(null);
   preparando = signal(false);
   participantePreparando = signal<any>(null);
@@ -1365,6 +1365,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
         "Resultado de votación guardado correctamente.",
         "success",
       );
+      //Ocultar la sección de votación activa después de guardar el resultado
+      this.votacion.set(null);
+      this.resultadosVotacion.set({ si: 0, no: 0, abstencion: 0, total: 0 });
     } catch (error) {
       console.error("Error guardando votación:", error);
       this.mostrarToast(

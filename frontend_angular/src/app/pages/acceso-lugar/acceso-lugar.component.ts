@@ -3,6 +3,7 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
 import { ApiService } from "../../core/services/api.service";
+import { ToastService } from "../../core/services/toast/toast.service";
 
 @Component({
   selector: "app-acceso-lugar",
@@ -32,13 +33,15 @@ export class AccesoLugarComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private api: ApiService,
+    public toastService: ToastService,
   ) {}
 
   async ngOnInit(): Promise<void> {
     this.tipoAcceso =
-      this.route.snapshot.routeConfig?.path === "acceso-rezagados"
+      this.route.snapshot.routeConfig?.path === "consejo/acceso-rezagados"
         ? "rezagados"
         : "lugar";
+    console.log("🚀 ~ :42 ~ this.tipoAcceso:", this.tipoAcceso);
 
     this.lugarId = this.route.snapshot.paramMap.get("lugarId");
     await this.cargarInfo();
