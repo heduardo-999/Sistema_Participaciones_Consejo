@@ -29,7 +29,8 @@ export const routes: Routes = [
   },
 
   {
-    path: "consejo/qr/esp32/:token",
+    path: "qr/esp32/:token",
+    // path: "consejo/qr/esp32/:token",
     component: QrEsp32Component,
   },
 
@@ -39,7 +40,8 @@ export const routes: Routes = [
   },
 
   {
-    path: "consejo/acceso-rezagados",
+    path: "acceso-rezagados",
+    // path: "consejo/acceso-rezagados",
     component: AccesoLugarComponent,
   },
 

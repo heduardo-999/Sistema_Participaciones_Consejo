@@ -25,9 +25,10 @@ export const environment = {
   apiUrl: limpiarBaseUrl(construirApiUrl()),
 };
 
-// cd frontend_angular && rm -rf dist && cd ../../turnos-consejo-production && find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.htaccess' -exec rm -rf {} + && cd ../Sistema_Participaciones_Consejo/frontend_angular && ng build --configuration production && cp -r dist/sistemas-participaciones-front/browser/* ../../consejo_backend/turnos-consejo-production && cp -r dist/sistemas-participaciones-front/browser/* ../../turnos-consejo-production && cd ../../turnos-consejo-production && sed -i 's|<base href="/">|<base href="/consejo/">|' index.html && git status && git add . && git commit -m "mejor interfaz dashboard" && git push origin main && cd ../Sistema_Participaciones_Consejo/frontend_angular && cd ..
+// (el lugar))
+// cd frontend_angular && rm -rf dist && cd ../../turnos-consejo-production && find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.htaccess' -exec rm -rf {} + && cd ../Sistema_Participaciones_Consejo/frontend_angular && ng build --configuration production && cp -r dist/sistemas-participaciones-front/browser/* ../../consejo_backend/turnos-consejo-production && cp -r dist/sistemas-participaciones-front/browser/* ../../turnos-consejo-production && cd ../../turnos-consejo-production && sed -i 's|<base href="/">|<base href="/consejo/">|' index.html && git status && git add . && git commit -m "(el lugar))" && git push origin main && cd ../Sistema_Participaciones_Consejo/frontend_angular && cd ..
 
 //  && cp -r dist/sistema-participaciones-front/browser/* ../turnos-consejo-production && cd ../turnos-consejo-production  && cd ../frontend_angular
-// && git status && git add . && git commit -m "mejor interfaz dashboard" && git push origin main && cd ../frontend_angular
+// && git status && git add . && git commit -m "(el lugar))" && git push origin main && cd ../frontend_angular
 
 // npx ng serve --ssl --host 0.0.0.0
